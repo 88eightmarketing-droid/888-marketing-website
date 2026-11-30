@@ -4,7 +4,7 @@
  *   node scripts/brand.mjs
  *
  * The mark is the one the site's first-visit opener draws (src/site/Opener.tsx):
- * three round-stroked eights, ink, ink, 888 red. Text is outlined from Inter so
+ * three round-stroked eights in one colour (ink, or white on dark). No red eight since 30 Nov 2026. Text is outlined from Inter so
  * the SVGs render the same everywhere, with no font installed.
  *
  * Writes brand/out/ (the kit: logos, social, stationery) and the site icons in
@@ -33,7 +33,7 @@ export const GAP = 112;
 const MARK = { x: 0, y: 12, w: 2 * GAP + 100, h: 172 };
 
 /** Three eights, at (x, y) scaled so the row is `w` wide. Colours: first two, third. */
-function mark(x, y, w, a = C.ink, b = C.red) {
+function mark(x, y, w, a = C.ink, b = a) {
   const s = w / MARK.w;
   const eights = [0, GAP, 2 * GAP]
     .map((dx, i) => `<path d="${EIGHT}" transform="translate(${dx})" stroke="${i === 2 ? b : a}"/>`)
@@ -94,7 +94,7 @@ function single(size, bg) {
   // The eight's centre is (50, 98) in its own units.
   const ox = size / 2 - 50 * s, oy = size / 2 - 98 * s;
   return svg(size, size,
-    `<g transform="translate(${ox} ${oy}) scale(${s})" fill="none" stroke="${C.red}" stroke-width="${STROKE + 3}" stroke-linecap="round"><path d="${EIGHT}"/></g>`,
+    `<g transform="translate(${ox} ${oy}) scale(${s})" fill="none" stroke="${C.ink}" stroke-width="${STROKE + 3}" stroke-linecap="round"><path d="${EIGHT}"/></g>`,
     bg);
 }
 
@@ -127,17 +127,17 @@ function cover(W, H, safe, { line = "Make your phone ring.", foot = "888marketin
 /* --------------------------------------------------------------- write */
 
 const files = {
-  "logo/888-stacked.svg": stacked(C.ink, C.red),
-  "logo/888-stacked-reverse.svg": stacked(C.white, C.red, C.ink),
+  "logo/888-stacked.svg": stacked(C.ink, C.ink),
+  "logo/888-stacked-reverse.svg": stacked(C.white, C.white, C.ink),
   "logo/888-stacked-black.svg": stacked(C.ink, C.ink),
   "logo/888-stacked-white.svg": stacked(C.white, C.white),
-  "logo/888-horizontal.svg": horizontal(C.ink, C.red),
-  "logo/888-horizontal-reverse.svg": horizontal(C.white, C.red, C.ink),
+  "logo/888-horizontal.svg": horizontal(C.ink, C.ink),
+  "logo/888-horizontal-reverse.svg": horizontal(C.white, C.white, C.ink),
   "logo/888-mark.svg": svg(MARK.w, MARK.h, mark(0, 0, MARK.w)),
-  "logo/888-mark-reverse.svg": svg(MARK.w, MARK.h, mark(0, 0, MARK.w, C.white, C.red)),
+  "logo/888-mark-reverse.svg": svg(MARK.w, MARK.h, mark(0, 0, MARK.w, C.white, C.white)),
   "logo/888-eight.svg": single(512),
-  "social/avatar.svg": avatar(1080, C.ink, C.red, C.white),
-  "social/avatar-dark.svg": avatar(1080, C.white, C.red, C.ink),
+  "social/avatar.svg": avatar(1080, C.ink, C.ink, C.white),
+  "social/avatar-dark.svg": avatar(1080, C.white, C.white, C.ink),
   // Safe areas per each platform's own guidance.
   "social/youtube-banner.svg": cover(2560, 1440, { w: 1546, h: 423 }),
   "social/facebook-cover.svg": cover(1640, 624, { w: 1250, h: 400 }),
@@ -180,9 +180,9 @@ for (const n of ["youtube-banner", "facebook-cover", "x-header", "linkedin-cover
 
 // Site icons (Next file conventions: src/app/icon.svg, src/app/apple-icon.png).
 writeFileSync(join(ROOT, "src/app/icon.svg"), single(64, C.white));
-await sharp(Buffer.from(avatar(180, C.ink, C.red, C.white)), { density: 300 }).resize(180).png().toFile(join(ROOT, "src/app/apple-icon.png"));
+await sharp(Buffer.from(avatar(180, C.ink, C.ink, C.white)), { density: 300 }).resize(180).png().toFile(join(ROOT, "src/app/apple-icon.png"));
 for (const s of [192, 512]) {
-  await sharp(Buffer.from(avatar(s, C.ink, C.red, C.white)), { density: 300 }).resize(s).png().toFile(join(ROOT, `public/icon-${s}.png`));
+  await sharp(Buffer.from(avatar(s, C.ink, C.ink, C.white)), { density: 300 }).resize(s).png().toFile(join(ROOT, `public/icon-${s}.png`));
 }
 
 await sharp(Buffer.from(single(64, C.white))).resize(48).png().toFile(join(OUT, "logo/favicon-48.png"));

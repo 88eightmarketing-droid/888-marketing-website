@@ -5,7 +5,7 @@ out of date. Rebuild every file with `node scripts/brand.mjs`.
 
 ## The mark
 
-**Three round-stroked eights: ink, ink, 888 red.** It's the same drawing the
+**Three round-stroked eights, all one colour: ink, or white on ink.** (Until 30 Nov 2026 the third eight was red; the owner retired it.) It's the same drawing the
 site's opener animates, so the first thing anyone sees on 888marketing.net is
 the logo being made. Geometry lives in `src/brand/mark.tsx` (EIGHT, GAP, STROKE)
 and nowhere else.
@@ -15,11 +15,11 @@ and nowhere else.
 | `out/logo/888-stacked*.svg/png` | 888 over MARKETING. Covers, signage, print, anywhere the logo leads |
 | `out/logo/888-horizontal*.svg/png` | 888 then Marketing. Site header, email signature, letterhead |
 | `out/logo/888-mark*.svg/png` | The eights alone, once the name is already on screen |
-| `out/logo/888-eight.svg` | One red eight. Favicons and anything under 32 px |
-| `-reverse` | White eights, the third still red, on ink. Never the all-white version on a photo |
+| `out/logo/888-eight.svg` | One ink eight. Favicons and anything under 32 px |
+| `-reverse` | All three eights white, on ink. Never the all-white version on a photo |
 
 Rules:
-- The third eight is always red. Never recolour it, never move it.
+- All three eights are the same colour. Never colour one differently, never move one.
 - Clear space: one eight's width on every side. Smallest: 24 px tall on screen, 8 mm in print.
 - No outlines, shadows, gradients, or the eights stretched, italicised or touching.
 
@@ -29,12 +29,12 @@ Rules:
 
 ## Colour
 
-White page, ink type, **one red, and only on the thing to do** (and the third eight).
+White page, ink type, **one red, and only on the thing to do.** Never on the mark.
 
 | Name | Hex | Use |
 | --- | --- | --- |
 | Ink | `#0b0b0c` | Type, the first two eights |
-| 888 Red | `#d40a10` | The action, the third eight. Hover `#a8060b` |
+| 888 Red | `#d40a10` | The action, and nothing else. Hover `#a8060b` |
 | White | `#ffffff` | Every page and cover |
 | Mist | `#f4f3f1` | Alternating bands |
 | Steel | `#6b6b70` | Secondary text, addresses |
