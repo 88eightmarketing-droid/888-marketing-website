@@ -1,10 +1,10 @@
-import Home from "@/site/home/Home";
+import Studio from "@/site/studio/Studio";
 
 /*
- * Earlier homepages: the San Francisco fly-through (src/site/Site.tsx) is on
- * branch `archive/sf-flythrough-2026-11`; the paper-and-serif first draft of
- * this revamp is commit d24aa3f on `revamp-2026-11`.
+ * The homepage is "the studio" (30 Nov 2026), an editorial page of real work.
+ * The premiere it replaced (3D opener, dark house) is src/site/home/Home.tsx on
+ * branch `premiere-2026-11`; earlier looks are listed in src/data/site.ts.
  */
 export default function Page() {
-  return <Home />;
+  return <Studio />;
 }
