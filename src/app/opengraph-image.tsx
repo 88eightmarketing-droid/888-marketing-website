@@ -22,7 +22,7 @@ export default async function OpengraphImage() {
         <svg width={w * 0.62} height={172 * 0.62} viewBox={`0 12 ${w} 172`} fill="none" strokeWidth={STROKE} strokeLinecap="round" strokeLinejoin="round">
           <path d={EIGHT} stroke="#0b0b0c" />
           <path d={EIGHT} stroke="#0b0b0c" transform={`translate(${GAP})`} />
-          <path d={EIGHT} stroke="#d40a10" transform={`translate(${2 * GAP})`} />
+          <path d={EIGHT} stroke="#0b0b0c" transform={`translate(${2 * GAP})`} />
         </svg>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 124, fontWeight: 700, lineHeight: 0.95, letterSpacing: -5 }}>Make your</div>
