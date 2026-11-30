@@ -223,3 +223,6 @@
   .st-js .st figure[data-reveal] { translate: 0 48px; }
   .st-js .st figure[data-reveal].is-in { translate: 0 0; }
 }
+
+/* Anchored sections clear the sticky bar. */
+.st section { scroll-margin-top: 64px; }
