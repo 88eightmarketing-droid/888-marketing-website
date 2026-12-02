@@ -72,6 +72,8 @@ add a profile there only once it opens logged out.
 | X | `social/avatar.png` | `social/x-header.jpg` 1500×500 |
 
 **Bio (150 characters, every platform):**
-> Websites, Google, content and brand for local businesses. One written price. Bay Area. 888marketing.net
+> Websites written in code, not templates, for businesses worldwide. You get the GitHub repo. Built before you pay. DM “SITE” · 888marketing.net
+
+(Live on Instagram, Facebook, Threads and YouTube since 1 Dec 2026.)
 
 Inter is under the SIL Open Font License; the copies in `fonts/` are for the build only.
