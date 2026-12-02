@@ -226,3 +226,6 @@
 
 /* Anchored sections clear the sticky bar. */
 .st section { scroll-margin-top: 64px; }
+
+/* The display line height is tighter than the reveal mask: give descenders (p, g) room. */
+.st-h1 .rise { padding-bottom: .26em; margin-bottom: -.26em; }
