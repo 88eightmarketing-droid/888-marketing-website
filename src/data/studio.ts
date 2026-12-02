@@ -7,6 +7,7 @@
  * an editorial studio page instead: white, a strict grid, hairlines, and the
  * clients' real sites as the only pictures.
  *
+ * Reach: businesses worldwide, not "local" or "Bay Area" (owner, 30 Nov 2026).
  * Claims rules hold: no awards, ratings, client counts or results figures.
  * Proof is the work, live on the clients' own domains. Business email is not
  * included (Google Workspace, billed by Google).
@@ -23,9 +24,9 @@ export const studioNav = [
 export const studioCta = "Start a project";
 
 export const intro = {
-  place: ["888 Marketing", "Design studio", "San Francisco Bay Area"],
+  place: ["888 Marketing", "Design studio", "For businesses worldwide"],
   title: ["Make your", "phone ring."],
-  text: "We design websites, brands and the films behind them for local businesses that intend to lead their street. Every project starts as a conversation and a written proposal.",
+  text: "We design websites, brands and the films behind them for businesses anywhere that intend to lead their market. Every project starts as a conversation and a written proposal.",
 };
 
 /** How each project sits on the grid. Three picture sizes only: full, wide, tall. */
@@ -62,7 +63,7 @@ export const services = {
   items: [
     { n: "A", name: "Websites", line: "Designed from the business itself, fast on a phone, one clear action on every screen.", points: ["Design and build", "Booking, menus, ordering", "Hosting and care"] },
     { n: "B", name: "Brand", line: "A mark that holds up on a sign, a cup and an avatar, with the kit to use it.", points: ["Logo and identity", "Brand kit", "Print and signage"] },
-    { n: "C", name: "Google and local", line: "The profile, the map pin and the listings, set up properly and handed to you.", points: ["Google Business Profile", "Listings and reviews", "Ads, when you want calls now"] },
+    { n: "C", name: "Google and Maps", line: "The profile, the map pin and the listings, set up properly and handed to you.", points: ["Google Business Profile", "Listings and reviews", "Ads, when you want calls now"] },
     { n: "D", name: "Film and content", line: "The business’s own pictures, graded and cut, posted every week in its own look.", points: ["Site films", "Reels and posts", "Publishing"] },
   ],
 };

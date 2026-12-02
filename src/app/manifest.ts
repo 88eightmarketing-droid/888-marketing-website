@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "888 Marketing",
     short_name: "888",
-    description: "Websites, Google presence, content and brand for local businesses.",
+    description: "Websites, Google presence, content and brand for businesses worldwide.",
     start_url: "/",
     display: "browser",
     background_color: "#ffffff",

@@ -27,7 +27,7 @@ export default async function OpengraphImage() {
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 124, fontWeight: 700, lineHeight: 0.95, letterSpacing: -5 }}>Make your</div>
           <div style={{ fontSize: 124, fontWeight: 700, lineHeight: 0.95, letterSpacing: -5 }}>phone ring.</div>
-          <div style={{ marginTop: 34, fontSize: 30, fontWeight: 500, color: "#6b6b70" }}>Websites · Google · Content · Brand — 888marketing.net</div>
+          <div style={{ marginTop: 34, fontSize: 30, fontWeight: 500, color: "#6b6b70" }}>Websites, brands and film for businesses worldwide — 888marketing.net</div>
         </div>
       </div>
     ),
