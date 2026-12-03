@@ -57,7 +57,7 @@ export const work: { title: string; note: string; projects: Project[] } = {
     { n: "04", reel: pick("herns"), placement: "offset" },
     { n: "05", reel: pick("trailpushers"), placement: "full" },
     { n: "06", reel: pick("classe-book"), placement: "offset" },
-    { n: "07", reel: pick("classe-reels"), placement: "pair" },
+    { n: "07", reel: pick("classe-site"), placement: "offset" },
   ],
 };
 
