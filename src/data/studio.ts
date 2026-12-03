@@ -7,6 +7,9 @@
  * an editorial studio page instead: white, a strict grid, hairlines, and the
  * clients' real sites as the only pictures.
  *
+ * Never on our own marketing: "built before you pay", "free", "DM SITE" or
+ * other pay-later selling (owner, 2 Dec 2026). Pitches still go out; we just do not
+ * advertise them. Positioning: a design studio for coded websites and apps.
  * Reach: businesses worldwide, not "local" or "Bay Area" (owner, 30 Nov 2026).
  * Claims rules hold: no awards, ratings, client counts or results figures.
  * Proof is the work, live on the clients' own domains. Business email is not
@@ -72,7 +75,7 @@ export const steps = {
   title: "Process",
   items: [
     { n: "01", name: "Conversation", body: "A short call about the business, the customer and what should change." },
-    { n: "02", name: "Proposal", body: "The plan, the timeline and one price, in writing. Free either way." },
+    { n: "02", name: "Proposal", body: "The plan, the timeline and one price, in writing." },
     { n: "03", name: "Design", body: "Shown on your phone as it takes shape, the way your customers will see it." },
     { n: "04", name: "Launch", body: "Live on your domain, listings connected, looked after from then on." },
   ],

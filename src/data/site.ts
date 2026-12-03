@@ -28,7 +28,7 @@ export const nav = [
   { label: "FAQ", href: "/faq" },
 ];
 
-export const cta = "Get a free proposal";
+export const cta = "Start a project";
 
 export const hero = {
   eyebrow: "Websites · Google · Content · Brand",
@@ -37,11 +37,11 @@ export const hero = {
 };
 
 export const form = {
-  title: "Get your free proposal",
+  title: "Start a project",
   text: "Tell us about the business. We reply with a plan and one price, in writing.",
-  needs: ["A new website", "Google, Maps and listings", "Photos and video", "Logo and brand", "Not sure yet"],
-  button: "Get my free proposal",
-  small: "No obligation. Nothing is charged before you agree to a written proposal.",
+  needs: ["A new website", "An app", "Logo and brand", "Google, Maps and listings", "Photos and video", "Not sure yet"],
+  button: "Send",
+  small: "Every project starts with a conversation and a written proposal.",
 };
 
 export const clients = {
