@@ -1,4 +1,5 @@
-import { services, systems, work } from "@/data/site";
+import { services, systems } from "@/data/site";
+import { portfolio, systemCases, additionalWork } from "@/data/portfolio";
 
 export function GET() {
   const text = [
@@ -13,11 +14,11 @@ export function GET() {
     ...systems.items.map(s => "- " + s.title + ": " + s.body),
     "",
     "## Selected work",
-    ...work.pieces.map(p => "- [" + p.name + "](" + p.url + ")"),
-    "- [Carnitas El Rincón](https://carnitaselrincon.com)",
-    "- [Frenemies Game Truck](https://frenemiesinabox.com)",
-    "- [Law Offices of Daniel G. Herns](https://danielhernslaw.com)",
-    "- [Trail Pushers](https://trailpushers.vercel.app)",
+    ...portfolio.map(p => "- [" + p.name + "](" + p.url + ")"),
+    ...additionalWork.map(p => "- [" + p.name + "](" + p.url + ")"),
+    "",
+    "## Featured systems built by 888 Marketing",
+    ...systemCases.map(p => "- " + p.name + ": " + p.description),
     "",
     "## More information",
     "- [Website](https://www.888marketing.net/)",

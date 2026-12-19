@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --experimental-strip-types --test src/lib/enquiry.test.ts"
+    "test": "node --experimental-strip-types --test src/lib/enquiry.test.ts src/data/portfolio.test.ts"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",
