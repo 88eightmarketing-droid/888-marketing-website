@@ -169,3 +169,80 @@
 }
 
 @media print { .print-all[hidden] { display: block !important; } .guide .worry, .guide .rp-seg { } }
+/* Allergen & Nutrition Compliance Roadmap (Carnitas El Rincón) */
+.roadmap .rm-two { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+.roadmap .rp-row.rm-law { grid-template-columns:190px 1fr auto; }
+.roadmap .rm-allergens { list-style:none; padding:0; margin:0; display:flex; flex-wrap:wrap; gap:10px; }
+.roadmap .rm-allergens li { display:inline-flex; align-items:center; gap:9px; padding:8px 14px 8px 8px; border:1px solid var(--line); border-radius:999px; background:var(--panel); font-size:14.5px; }
+.roadmap .rm-allergens em { font-style:normal; width:24px; height:24px; border-radius:50%; display:grid; place-items:center; background:var(--salsa); color:#fff; font-size:12px; font-weight:600; }
+.roadmap .rm-steps { list-style:none; padding:0; margin:0; display:grid; gap:16px; }
+.roadmap .rm-steps > li { display:grid; grid-template-columns:64px 1fr; gap:20px; padding:26px; background:var(--panel); border:1px solid var(--line); border-radius:20px; }
+.roadmap .rm-step-num { width:56px; height:56px; border-radius:16px; display:grid; place-items:center; font-family:var(--font-anton), Impact, sans-serif; font-size:30px; color:var(--masa); background:linear-gradient(180deg, var(--salsa), #7e1d1a); }
+.roadmap .rm-step-head { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap; margin-bottom:8px; }
+.roadmap .rm-step-head h3 { font-size:20px; margin:0; line-height:1.25; }
+.roadmap .rm-step-body > p { color:var(--muted); }
+.roadmap .rm-bullets { margin:10px 0 0; padding:0 0 0 20px; color:var(--muted); font-size:14.5px; display:grid; gap:6px; }
+.roadmap .rm-bullets li::marker { color:var(--rosita); }
+.roadmap .rm-owners-line { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:16px; font-size:13px; color:var(--faint); }
+.roadmap .rm-owner { display:inline-block; font-size:12px; padding:3px 10px; border-radius:999px; border:1px solid var(--line); white-space:nowrap; color:var(--muted); }
+.roadmap .rm-owner.o-rafa { color:#fac4bf; border-color:rgba(250,196,191,.45); }
+.roadmap .rm-owner.o-mario { color:#9fd3a8; border-color:rgba(159,211,168,.45); }
+.roadmap .rm-owner.o-888 { color:#e6c173; border-color:rgba(230,193,115,.45); }
+.roadmap .rm-owner.o-counsel { color:#9fb4d8; border-color:rgba(159,180,216,.45); }
+.roadmap .rm-owners { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+.roadmap .rm-owner-card { background:var(--panel); border:1px solid var(--line); border-top:3px solid var(--salsa); border-radius:20px; padding:24px; }
+.roadmap .rm-owner-card.o-mario { border-top-color:#9fd3a8; }
+.roadmap .rm-owner-card.o-888 { border-top-color:#e6c173; }
+.roadmap .rm-owner-card h3 { font-size:21px; margin:14px 0 4px; }
+.roadmap .rm-role { color:var(--rosita); font-size:14px; margin:0; }
+.roadmap .rm-timeline .lead { white-space:nowrap; }
+.roadmap .rm-progress { background:var(--panel); border:1px solid var(--line); border-radius:20px; padding:22px 24px; margin-bottom:18px; }
+.roadmap .rm-progress-head { display:flex; justify-content:space-between; align-items:baseline; gap:12px; font-size:16px; }
+.roadmap .rm-progress-head b { font-weight:500; }
+.roadmap .rm-progress-head span { font-family:var(--font-anton), Impact, sans-serif; font-size:28px; color:var(--masa); }
+.roadmap .rm-track { height:12px; border-radius:999px; background:var(--panel2); overflow:hidden; margin:12px 0 16px; }
+.roadmap .rm-track i { display:block; height:100%; background:linear-gradient(90deg, var(--salsa), var(--rosita)); transition:width .25s ease; }
+.roadmap .rm-actions { display:flex; flex-wrap:wrap; gap:10px; }
+.roadmap .rp-btn.rm-primary { background:var(--salsa); border-color:var(--salsa); color:#fff; }
+.roadmap .rp-btn:disabled { opacity:.45; cursor:default; }
+.roadmap .rm-note { margin:12px 0 0; font-size:12.5px; color:var(--faint); }
+.roadmap .rm-group { background:var(--panel); border:1px solid var(--line); border-radius:20px; padding:20px 22px; margin-bottom:14px; }
+.roadmap .rm-group-head { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:12px; }
+.roadmap .rm-group-head h3 { margin:0; font-size:17px; flex:1 1 auto; }
+.roadmap .rm-group-head small { color:var(--faint); font-size:13px; min-width:36px; text-align:right; }
+.roadmap .rm-items { list-style:none; padding:0; margin:0; display:grid; gap:8px; }
+.roadmap .rm-items li { display:grid; grid-template-columns:1fr auto; gap:12px; align-items:center; padding:10px 12px; border-radius:12px; background:var(--panel2); }
+.roadmap .rm-items label { position:relative; display:grid; grid-template-columns:24px 1fr; gap:12px; align-items:start; cursor:pointer; font-size:14.5px; }
+.roadmap .rm-items input { position:absolute; opacity:0; width:24px; height:24px; margin:0; cursor:pointer; }
+.roadmap .rm-box { width:22px; height:22px; margin-top:1px; border-radius:6px; border:1.5px solid var(--faint); display:grid; place-items:center; background:var(--bg); }
+.roadmap .rm-items input:focus-visible + .rm-box { outline:2px solid var(--rosita); outline-offset:2px; }
+.roadmap .rm-items li.done .rm-box { background:var(--salsa); border-color:var(--salsa); }
+.roadmap .rm-items li.done .rm-box::after { content:"✓"; color:#fff; font-size:14px; font-weight:700; }
+.roadmap .rm-items li.done .rm-text { text-decoration:line-through; color:var(--faint); }
+@media (max-width:900px) {
+  .roadmap .rm-two, .roadmap .rm-owners { grid-template-columns:1fr; }
+  .roadmap .rp-row.rm-law { grid-template-columns:1fr; }
+}
+@media (max-width:560px) {
+  .roadmap .rm-steps > li { grid-template-columns:1fr; padding:20px; }
+  .roadmap .rm-items li { grid-template-columns:1fr; }
+  .roadmap .rm-items .rm-owner { justify-self:start; margin-left:36px; }
+}
+@media print {
+  .roadmap .rm-progress, .roadmap .rm-group, .roadmap .rm-owner-card, .roadmap .rm-steps > li { background:#fff !important; }
+  .roadmap .rm-items li { background:#f4f4f4 !important; }
+  .roadmap .rm-group, .roadmap .rm-steps > li, .roadmap .rm-owner-card, .roadmap .rm-items li { break-inside:avoid; }
+  .roadmap .rm-text, .roadmap .rm-items li.done .rm-text { color:#111 !important; }
+  .roadmap .rm-owner { color:#333 !important; border-color:#999 !important; }
+  .roadmap .rm-box { background:#fff !important; border-color:#555 !important; }
+}
+
+@media print {
+  .roadmap { --masa:#111; --rosita:#8f2320; }
+  .roadmap h1, .roadmap .rp-metric b, .roadmap .rm-progress-head span { color:#111 !important; }
+  .roadmap .rp-eyebrow, .roadmap .rp-brand span, .roadmap .rm-role { color:#8f2320 !important; }
+  .roadmap .rm-step-num { background:#c02c28 !important; color:#fff !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .roadmap .rm-items li.done .rm-box { background:#c02c28 !important; border-color:#c02c28 !important; }
+  .roadmap .rm-items li.done .rm-box::after { color:#fff !important; }
+  .roadmap .rm-track i { background:#c02c28 !important; }
+}
