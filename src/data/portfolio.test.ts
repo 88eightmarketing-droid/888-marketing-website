@@ -19,7 +19,7 @@ test("portfolio entries are unique, use HTTPS and have checked-in image assets",
     assert.ok(existsSync(join(process.cwd(), "public", project.image)), project.image);
     assert.ok(project.alt.length > 0);
   }
-  for (const media of ["showcase/carnitas-logo.webp", "showcase/frenemies-phone.jpg", "brand/local-search-phone.jpg"]) {
+  for (const media of ["showcase/carnitas-desktop.jpg", "showcase/frenemies-phone.jpg", "brand/local-search-phone.jpg"]) {
     assert.ok(existsSync(join(process.cwd(), "public", media)), media);
   }
   assert.ok(additionalWork.every(p => !portfolio.some(project => project.url === p.url)));
