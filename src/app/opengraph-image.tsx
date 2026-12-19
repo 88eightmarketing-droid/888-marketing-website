@@ -2,51 +2,36 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { ImageResponse } from "next/og";
 
-/**
- * The share card links unfurl into: the hero, on night, with a still from the
- * reel of client work in its window.
- *
- * Satori cannot see browser fonts, so Inter Tight and Geist Mono are embedded
- * from src/app/fonts (static instances — Satori renders a variable font at its
- * default weight). Flat fills only: Satori draws nothing for gradients.
- * The still is cut from public/work/reel.mp4 into src/app/og-reel.jpg.
- */
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const alt = "888 Marketing — design studio. Built to be the first call.";
+export const alt = "888 Marketing — brand, digital and engineering.";
 
 export default async function OpengraphImage() {
   const dir = path.join(process.cwd(), "src/app");
   const [tight, mono, still] = await Promise.all([
     readFile(path.join(dir, "fonts/InterTight-Medium.ttf")),
     readFile(path.join(dir, "fonts/GeistMono-Regular.ttf")),
-    readFile(path.join(dir, "og-reel.jpg")),
+    readFile(path.join(process.cwd(), "public/showcase/carnitas-desktop.jpg")),
   ]);
-  const src = `data:image/jpeg;base64,${still.toString("base64")}`;
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", backgroundColor: "#0b0b0a", color: "#efebe4", padding: "48px 56px", fontFamily: "Inter Tight" }}>
-        <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", flexGrow: 1 }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", backgroundColor: "#111311", color: "#f4f1eb", padding: "48px 52px", fontFamily: "Inter Tight" }}>
+        <div style={{ width: 543, height: 534, display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-            <div style={{ fontSize: 34, letterSpacing: -1.5 }}>888</div>
-            <div style={{ fontFamily: "Geist Mono", fontSize: 16, letterSpacing: 2, color: "#8f8a82" }}>MARKETING</div>
+            <div style={{ display: "flex", fontSize: 44, letterSpacing: -3 }}>888<span style={{ color: "#ff785a" }}>.</span></div>
+            <div style={{ fontFamily: "Geist Mono", fontSize: 16, letterSpacing: 2, color: "#b8bcb2" }}>MARKETING</div>
           </div>
-          <div style={{ display: "flex", flexDirection: "column", fontSize: 112, lineHeight: 0.88, letterSpacing: -6 }}>
-            <div>Built to be</div>
-            <div>the first</div>
-            <div style={{ display: "flex" }}>call<span style={{ color: "#ef5a36" }}>.</span></div>
+          <div style={{ display: "flex", flexDirection: "column", fontSize: 92, lineHeight: 0.95, letterSpacing: -4 }}>
+            <div>Brand.</div><div>Digital.</div><div style={{ color: "#ff785a" }}>Engineering.</div>
           </div>
-          <div style={{ fontFamily: "Geist Mono", fontSize: 18, letterSpacing: 2, color: "#8f8a82" }}>DESIGN STUDIO · WEBSITES · IDENTITY · CONTENT</div>
+          <div style={{ fontFamily: "Geist Mono", fontSize: 16, letterSpacing: 1, color: "#b8bcb2" }}>INDEPENDENT CREATIVE &amp; TECHNOLOGY STUDIO</div>
         </div>
-        <img src={src} width={420} height={534} style={{ width: 420, height: 534, objectFit: "cover", borderRadius: 14 }} alt="" />
+        <div style={{ display: "flex", flexDirection: "column", width: 553, padding: 9, backgroundColor: "#2b302a", border: "1px solid #73766b", borderRadius: 16 }}>
+          <div style={{ display: "flex", color: "#ddddd4", fontFamily: "Geist Mono", justifyContent: "center", fontSize: 13, padding: "7px 0 12px" }}>carnitaselrincon.com</div>
+          <img src={`data:image/jpeg;base64,${still.toString("base64")}`} width={533} height={333} style={{ borderRadius: 8, objectFit: "cover" }} alt="" />
+        </div>
       </div>
     ),
-    {
-      ...size,
-      fonts: [
-        { name: "Inter Tight", data: tight, style: "normal", weight: 500 },
-        { name: "Geist Mono", data: mono, style: "normal", weight: 400 },
-      ],
-    },
+    { ...size, fonts: [{ name: "Inter Tight", data: tight, style: "normal", weight: 500 }, { name: "Geist Mono", data: mono, style: "normal", weight: 400 }] },
   );
 }

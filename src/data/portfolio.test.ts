@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { portfolio, systemCases, additionalWork } from "./portfolio.ts";
+import { portfolio, systemCases, additionalWork, serviceVisuals } from "./portfolio.ts";
 
 test("owner's nine projects lead the portfolio in the exact specified order", () => {
   assert.deepEqual(portfolio.slice(0, 9).map(project => project.key), [
@@ -19,7 +19,7 @@ test("portfolio entries are unique, use HTTPS and have checked-in image assets",
     assert.ok(existsSync(join(process.cwd(), "public", project.image)), project.image);
     assert.ok(project.alt.length > 0);
   }
-  for (const media of ["showcase/carnitas-desktop.jpg", "showcase/frenemies-phone.jpg", "brand/local-search-phone.jpg"]) {
+  for (const media of ["showcase/carnitas-desktop.jpg", "showcase/frenemies-phone.jpg", "showcase/carnitas-locator.jpg"]) {
     assert.ok(existsSync(join(process.cwd(), "public", media)), media);
   }
   assert.ok(additionalWork.every(p => !portfolio.some(project => project.url === p.url)));
@@ -31,4 +31,12 @@ test("featured systems are represented without linking to private dashboards", (
   ]);
   assert.equal(systemCases[0].url, "https://delfinasolutions.com");
   assert.ok(systemCases.slice(1).every(project => project.url === "#proposal"));
+});
+
+test("real website films and service visuals are available; retired branding never appears", () => {
+  assert.deepEqual(portfolio.filter(p => p.film).map(p => p.key), ["classeskin", "getkickz", "jellyceeblends", "cleanpuppy"]);
+  for (const project of portfolio) if (project.film) assert.ok(existsSync(join(process.cwd(), "public", project.film)));
+  assert.deepEqual(Object.keys(serviceVisuals), ["websites", "google", "content", "brand"]);
+  for (const visual of Object.values(serviceVisuals)) assert.ok(existsSync(join(process.cwd(), "public", visual.image)));
+  assert.doesNotMatch(JSON.stringify([portfolio, serviceVisuals, additionalWork]), /plumbing.?art|\/made\/pa-/i);
 });

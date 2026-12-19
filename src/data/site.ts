@@ -48,7 +48,7 @@ export const form = {
 
 export const clients = {
   label: "Live on their own domains",
-  names: ["Plumbing Art", "GetKickz", "Classé Skin & Sculpt", "JellyCee Blends", "Trees 4 Less", "Clean Puppy Club"],
+  names: ["Carnitas El Rincón", "Frenemies", "Classé Skin & Sculpt", "Daniel G. Herns", "Lalo the Giant", "GetKickz"],
 };
 
 export interface Service {
@@ -81,7 +81,7 @@ export const services: { title: string; text: string; items: Service[] } = {
       body: "Your Google Business Profile, Maps, Yelp and the structured data that Google and AI assistants read, set up properly and handed to you. Google Ads when you want calls this week.",
       points: ["Google Business Profile and Maps", "Yelp, Facebook and Instagram listings", "Ready for AI search", "Google Ads, managed"],
       image: "pin",
-      alt: "A red map pin on a white studio floor",
+      alt: "Carnitas El Rincón restaurant location finder",
     },
     {
       id: "content",
@@ -90,7 +90,7 @@ export const services: { title: string; text: string; items: Service[] } = {
       body: "A photographer at your place, short film for social, and the posts, flyers and campaign imagery that keep you in front of people, made for your brand.",
       points: ["On-site photography", "Short film for social", "Campaign imagery", "Copy written by someone who interviewed you"],
       image: "camera",
-      alt: "Social posts and a flyer we made for Plumbing Art",
+      alt: "Lalo the Giant on a film set",
     },
     {
       id: "brand",
@@ -99,7 +99,7 @@ export const services: { title: string; text: string; items: Service[] } = {
       body: "A mark, colours and type that hold up on a sign, a van and a phone screen, with cards and print to match.",
       points: ["Logo and identity", "Colour and type", "Business cards and print", "A one-page brand guide"],
       image: "cards",
-      alt: "Plumbing Art's brand, designed by 888, animated",
+      alt: "JellyCee Blends digital brand experience",
     },
   ],
 };
@@ -151,7 +151,6 @@ export const work: { title: string; text: string; pieces: Piece[] } = {
   // The first six are the opening showcase, in the owner's order (2026-11-08);
   // their recordings are public/showcase/<key>-desktop|phone.mp4 (scripts/record-showcase.mjs).
   pieces: [
-    { key: "plumbingart", name: "Plumbing Art", kind: "Licensed plumber · San Jose", url: "https://plumbingartbayarea.com", domain: "plumbingartbayarea.com" },
     { key: "getkickz", name: "GetKickz", kind: "Streetwear retail", url: "https://getkickz.com", domain: "getkickz.com" },
     { key: "classeskin", name: "Classé Skin & Sculpt", kind: "Wellness studio · San Jose", url: "https://www.classeskin.com", domain: "classeskin.com" },
     { key: "jellyceeblends", name: "JellyCee Blends", kind: "Barber & colorist · San Francisco", url: "https://jellyceeblends.com", domain: "jellyceeblends.com" },

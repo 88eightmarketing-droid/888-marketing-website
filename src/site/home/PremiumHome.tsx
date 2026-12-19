@@ -1,10 +1,11 @@
 import Image from "next/image";
 import { faq, form, process, promises, services, socials, systems } from "@/data/site";
-import { additionalWork, portfolio, systemCases } from "@/data/portfolio";
+import { additionalWork, portfolio, serviceVisuals, systemCases } from "@/data/portfolio";
 import ProjectBrief from "./ProjectBrief";
+import ProjectMedia from "./ProjectMedia";
+import Showreel from "./Showreel";
 import "./premium.css";
 
-const serviceImages = ["/showcase/classeskin-desktop.jpg", "/brand/local-search-phone.jpg", "/made/pa-insta.webp", "/made/plumbingart-brand.jpg"];
 
 function Arrow({ diagonal = false }: { diagonal?: boolean }) {
   return <span aria-hidden="true">{diagonal ? "↗" : "→"}</span>;
@@ -47,7 +48,7 @@ export default function PremiumHome() {
               <a className="p-hero-phone" href="#project-frenemies" aria-label="Explore the Frenemies project">
                 <Image src="/showcase/frenemies-phone.jpg" alt="Frenemies mobile website" width={540} height={1168} sizes="(max-width: 780px) 26vw, 16vw" />
               </a>
-              <div className="p-art-caption"><span className="p-dot" /> Selected digital experiences</div>
+              <div className="p-art-caption"><Showreel /></div>
             </div>
           </div>
           <div className="p-wrap p-hero-foot"><span>Strategy / Design / Technology</span><a href="#work">Scroll to explore <span aria-hidden="true">↓</span></a></div>
@@ -56,20 +57,16 @@ export default function PremiumHome() {
 
         <section className="p-section p-work" id="work">
           <div className="p-wrap">
-            <div className="p-section-heading"><div><p className="p-kicker">Selected work</p><h2>Work with<br />a point of view.</h2></div><p>Websites, commerce and digital experiences across industries. Explore the projects on their own domains.</p></div>
+            <div className="p-section-heading"><div><p className="p-kicker">Selected work</p><h2>Work with<br />a point of view.</h2></div><p>Every project has its own point of view. Play the website films or experience the full sites live.</p></div>
             <div className="p-project-grid">
               {portfolio.map((piece) => (
                 <article className="p-project" key={piece.key} id={`project-${piece.key}`}>
-                  <a className="p-project-image" style={{ backgroundColor: piece.color }} href={piece.url} target="_blank" rel="noreferrer" aria-label={`Visit ${piece.name} website`}>
-                    <div className="p-project-browser"><div className="p-project-domain">{new URL(piece.url).hostname.replace(/^www\./, "")}</div><Image src={piece.image} width={1280} height={800} alt={piece.alt} sizes="(max-width: 780px) 75vw, 37vw" /></div>
-                    <span className="p-project-arrow"><Arrow diagonal /></span>
-                  </a>
+                  <ProjectMedia project={piece} />
                   <div className="p-project-meta"><div><h3>{piece.name}</h3><p>{piece.kind}</p></div><a href={piece.url} target="_blank" rel="noreferrer" aria-label={`Visit ${piece.name} website`}>Visit site <Arrow diagonal /></a></div>
                 </article>
               ))}
             </div>
             <aside className="p-more-work" aria-label="Additional work"><h3>More client work.</h3><div>{additionalWork.map(({ name, url }) => <a key={url} href={url} target="_blank" rel="noreferrer">{name} <Arrow diagonal /></a>)}</div></aside>
-            <div className="p-reel"><div><p className="p-kicker">Brand in motion</p><h3>Made to move.</h3><p>Plumbing Art — an identity built across every touchpoint.</p></div><video controls playsInline preload="none" poster="/made/plumbingart-brand.jpg" aria-label="Plumbing Art brand identity showcase"><source src="/made/plumbingart-brand.mp4" type="video/mp4" /><p>Your browser cannot play this video.</p></video></div>
           </div>
         </section>
 
@@ -97,7 +94,17 @@ export default function PremiumHome() {
           <div className="p-wrap">
             <div className="p-section-heading"><div><p className="p-kicker">What we do</p><h2>One creative partner.<br />More possibilities.</h2></div><p>Design, visibility, and content working together—not disconnected services.</p></div>
             <div className="p-service-grid">
-              {services.items.map((service, i) => <article className="p-service" key={service.id}><div className="p-service-image"><Image src={serviceImages[i]} alt={i === 0 ? "Custom Classé Skin and Sculpt website" : i === 1 ? "A hand selecting a location marker on a smartphone map" : i === 2 ? "Social content created for Plumbing Art" : "Plumbing Art brand identity"} fill sizes="(max-width: 600px) 90vw, (max-width: 1000px) 45vw, 25vw" /></div><div className="p-service-copy"><p className="p-kicker">{service.kicker}</p><h3>{service.title}</h3><p>{service.body}</p><ul>{service.points.map(point => <li key={point}>{point}</li>)}</ul></div></article>)}
+              {services.items.map(service => {
+                const visual = serviceVisuals[service.id];
+                return <article className="p-service" key={service.id}>
+                  <a className={`p-service-image p-service-${visual.mode}`} href={visual.url} target="_blank" rel="noreferrer" aria-label={visual.caption}>
+                    <Image src={visual.image} alt={visual.alt} fill sizes="(max-width: 630px) 90vw, 45vw" />
+                    <span className="p-service-media-link" aria-hidden="true">↗</span>
+                  </a>
+                  <p className="p-visual-caption">{visual.caption}</p>
+                  <div className="p-service-copy"><p className="p-kicker">{service.kicker}</p><h3>{service.title}</h3><p>{service.body}</p><ul>{service.points.map(point => <li key={point}>{point}</li>)}</ul></div>
+                </article>;
+              })}
             </div>
           </div>
         </section>
