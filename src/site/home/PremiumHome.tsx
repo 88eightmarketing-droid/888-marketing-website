@@ -26,6 +26,7 @@ export default function PremiumHome() {
           </nav>
           <a className="p-pill p-header-cta" href="#proposal">Start a project <Arrow diagonal /></a>
         </div>
+        <nav className="p-mobile-nav" aria-label="Mobile navigation"><a href="#work">Work</a><a href="#services">Services</a><a href="#systems">Systems</a><a href="#process">Process</a></nav>
       </header>
       <main id="main">
         <section className="p-hero" aria-labelledby="hero-title">
@@ -84,7 +85,7 @@ export default function PremiumHome() {
           <div className="p-wrap">
             <div className="p-section-heading"><div><p className="p-kicker"><span className="p-dot" /> Business technology</p><h2>Beyond the website.<br /><em>Built to work.</em></h2></div><p>Connect the customer experience to the operations behind it, with technology built around your business.</p></div>
             <div className="p-systems-grid">
-              {systems.items.map((item, i) => <article key={item.title}><span className="p-system-number">0{i + 1}</span><div><h3>{item.title}</h3><p>{item.body}</p></div><span className="p-system-arrow" aria-hidden="true">↗</span></article>)}
+              {systems.items.map((item) => <article key={item.title}><div><h3>{item.title}</h3><p>{item.body}</p></div><span className="p-system-arrow" aria-hidden="true">↗</span></article>)}
             </div>
             <a href="#proposal" className="p-pill p-primary">Discuss your system <Arrow diagonal /></a>
           </div>

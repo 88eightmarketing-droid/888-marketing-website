@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: "888 Marketing — Websites, Brands & Business Systems", description: "888 Marketing is an independent Bay Area design and technology studio building custom websites, brand identities, content, local search and business systems." },
   alternates: { canonical: SITE },
   // This site exists to be found (the inverse of agency-previews).
-  robots: { index: true, follow: true },
+  robots: process.env.VERCEL_ENV === "preview" ? { index: false, follow: false } : { index: true, follow: true },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

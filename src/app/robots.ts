@@ -11,6 +11,7 @@ import type { MetadataRoute } from 'next';
  * inherit that Disallow.
  */
 export default function robots(): MetadataRoute.Robots {
+  if (process.env.VERCEL_ENV === "preview") return { rules: [{ userAgent: "*", disallow: "/" }] };
   return {
     rules: [{ userAgent: '*', allow: '/' }],
     sitemap: 'https://888marketing.net/sitemap.xml',
