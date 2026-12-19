@@ -1,0 +1,120 @@
+import Image from "next/image";
+import { faq, form, process, promises, services, socials, systems, work } from "@/data/site";
+import ProjectBrief from "./ProjectBrief";
+import "./premium.css";
+
+const projectColors = ["#243a40", "#30352e", "#d0bfa9", "#c7b0a2", "#335247", "#dacab2"];
+const serviceImages = ["/showcase/plumbingart-desktop.jpg", "/brand/w-pin.jpg", "/made/pa-insta.webp", "/made/plumbingart-brand.jpg"];
+
+function Arrow({ diagonal = false }: { diagonal?: boolean }) {
+  return <span aria-hidden="true">{diagonal ? "↗" : "→"}</span>;
+}
+
+function Brand() {
+  return <a href="#top" className="p-brand" aria-label="888 Marketing, home"><span className="p-logo">888<span>.</span></span><span className="p-brandname">MARKETING<br />DESIGN STUDIO</span></a>;
+}
+
+export default function PremiumHome() {
+  return (
+    <div className="premium" id="top">
+      <a className="p-skip" href="#main">Skip to content</a>
+      <header className="p-header">
+        <div className="p-wrap p-header-inner">
+          <Brand />
+          <nav className="p-nav" aria-label="Main navigation">
+            <a href="#work">Work</a><a href="#services">Services</a><a href="#systems">Systems</a><a href="#process">Process</a>
+          </nav>
+          <a className="p-pill p-header-cta" href="#proposal">Start a project <Arrow diagonal /></a>
+        </div>
+        <nav className="p-mobile-nav" aria-label="Mobile navigation"><a href="#work">Work</a><a href="#services">Services</a><a href="#systems">Systems</a><a href="#process">Process</a></nav>
+      </header>
+      <main id="main">
+        <section className="p-hero" aria-labelledby="hero-title">
+          <div className="p-wrap p-hero-inner">
+            <div className="p-hero-copy">
+              <p className="p-kicker"><span className="p-dot" /> Independent creative &amp; technology studio</p>
+              <h1 id="hero-title">Built to be<br />the first <em>call.</em></h1>
+              <p className="p-hero-text">We design exceptional websites, build memorable brands, and engineer the systems that turn interest into business.</p>
+              <div className="p-actions"><a className="p-pill p-primary" href="#proposal">Get a free proposal <Arrow diagonal /></a><a className="p-textlink" href="#work">Explore our work <Arrow /></a></div>
+              <p className="p-hero-note">Bay Area, California · Built for business</p>
+            </div>
+            <div className="p-hero-art">
+              <div className="p-art-orbit" aria-hidden="true" />
+              <a className="p-hero-screen" href="#work" aria-label="Explore the Classé Skin and Sculpt project">
+                <div className="p-window-bar"><span /><span /><span /><small>Client portfolio / Classé Skin &amp; Sculpt</small></div>
+                <div className="p-screen-image"><Image src="/showcase/classeskin-desktop.jpg" alt="Classé Skin and Sculpt website featuring a treatment photograph" width={1280} height={800} preload sizes="(max-width: 780px) 86vw, 55vw" /></div>
+              </a>
+              <a className="p-hero-phone" href={work.pieces[0].url} target="_blank" rel="noreferrer" aria-label="Visit the Plumbing Art website">
+                <Image src="/showcase/plumbingart-phone.jpg" alt="Plumbing Art mobile website" width={540} height={1168} sizes="(max-width: 780px) 26vw, 16vw" />
+              </a>
+              <div className="p-art-caption"><span className="p-dot" /> Real businesses. Real work.</div>
+            </div>
+          </div>
+          <div className="p-wrap p-hero-foot"><span>Strategy / Design / Technology</span><a href="#work">Scroll to explore <span aria-hidden="true">↓</span></a></div>
+        </section>
+        <section className="p-client-strip" aria-label="Selected clients"><div className="p-wrap"><p>Selected clients</p><div>{work.pieces.map(piece => <a href={piece.url} key={piece.key} target="_blank" rel="noreferrer">{piece.name}</a>)}</div></div></section>
+
+        <section className="p-section p-work" id="work">
+          <div className="p-wrap">
+            <div className="p-section-heading"><div><p className="p-kicker">Selected work</p><h2>Different businesses.<br />Distinct identities.</h2></div><p>Explore real websites and brand experiences, created for businesses with a point of view.</p></div>
+            <div className="p-project-grid">
+              {work.pieces.map((piece, i) => (
+                <article className="p-project" key={piece.key}>
+                  <a className="p-project-image" style={{ backgroundColor: projectColors[i] }} href={piece.url} target="_blank" rel="noreferrer" aria-label={`Visit ${piece.name} website`}>
+                    <div className="p-project-browser"><div className="p-project-domain">{piece.domain}</div><Image src={`/showcase/${piece.key}-desktop.jpg`} width={1280} height={800} alt={`${piece.name} desktop website`} sizes="(max-width: 780px) 90vw, 45vw" /></div>
+                    <span className="p-project-arrow"><Arrow diagonal /></span>
+                  </a>
+                  <div className="p-project-meta"><div><h3>{piece.name}</h3><p>{piece.kind}</p></div><a href={piece.url} target="_blank" rel="noreferrer" aria-label={`Visit ${piece.name} website`}>Visit site <Arrow diagonal /></a></div>
+                </article>
+              ))}
+            </div>
+            <aside className="p-more-work" aria-label="More live client websites"><h3>More work, live online.</h3><div>{[["Carnitas El Rincón", "https://carnitaselrincon.com"], ["Frenemies Game Truck", "https://frenemiesinabox.com"], ["Law Offices of Daniel G. Herns", "https://danielhernslaw.com"], ["Trail Pushers", "https://trailpushers.vercel.app"]].map(([name, url]) => <a key={url} href={url} target="_blank" rel="noreferrer">{name} <Arrow diagonal /></a>)}</div></aside>
+            <div className="p-reel"><div><p className="p-kicker">Brand in motion</p><h3>Made to move.</h3><p>Plumbing Art — an identity built across every touchpoint.</p></div><video controls playsInline preload="none" poster="/made/plumbingart-brand.jpg" aria-label="Plumbing Art brand identity showcase"><source src="/made/plumbingart-brand.mp4" type="video/mp4" /><p>Your browser cannot play this video.</p></video></div>
+          </div>
+        </section>
+
+        <section className="p-section p-services" id="services">
+          <div className="p-wrap">
+            <div className="p-section-heading"><div><p className="p-kicker">What we do</p><h2>One creative partner.<br />More possibilities.</h2></div><p>Design, visibility, and content working together—not disconnected services.</p></div>
+            <div className="p-service-grid">
+              {services.items.map((service, i) => <article className="p-service" key={service.id}><div className="p-service-image"><Image src={serviceImages[i]} alt={i === 0 ? "Custom Plumbing Art website" : i === 1 ? "Illustration of a map pin" : i === 2 ? "Social content created for Plumbing Art" : "Plumbing Art brand identity"} fill sizes="(max-width: 600px) 90vw, (max-width: 1000px) 45vw, 25vw" /></div><div className="p-service-copy"><p className="p-kicker">{service.kicker}</p><h3>{service.title}</h3><p>{service.body}</p><ul>{service.points.map(point => <li key={point}>{point}</li>)}</ul></div></article>)}
+            </div>
+          </div>
+        </section>
+
+        <section className="p-section p-systems" id="systems">
+          <div className="p-wrap">
+            <div className="p-section-heading"><div><p className="p-kicker"><span className="p-dot" /> Business technology</p><h2>Beyond the website.<br /><em>Built to work.</em></h2></div><p>Connect the customer experience to the operations behind it, with technology built around your business.</p></div>
+            <div className="p-systems-grid">
+              {systems.items.map((item) => <article key={item.title}><div><h3>{item.title}</h3><p>{item.body}</p></div><span className="p-system-arrow" aria-hidden="true">↗</span></article>)}
+            </div>
+            <a href="#proposal" className="p-pill p-primary">Discuss your system <Arrow diagonal /></a>
+          </div>
+        </section>
+
+        <section className="p-section p-process" id="process">
+          <div className="p-wrap">
+            <div className="p-section-heading"><div><p className="p-kicker">How we work</p><h2>Clarity at every step.</h2></div><p>One proposal. One team. A site, brand, or system that belongs to you.</p></div>
+            <div className="p-process-grid">{process.steps.map(step => <article key={step.n}><span>{step.n}</span><h3>{step.title}</h3><p>{step.body}</p></article>)}</div>
+            <div className="p-promises">{promises.items.map(promise => <article key={promise.title}><span aria-hidden="true">✓</span><div><h3>{promise.title}</h3><p>{promise.body}</p></div></article>)}</div>
+          </div>
+        </section>
+
+        <section className="p-section p-faq" id="faq">
+          <div className="p-wrap p-faq-grid">
+            <div><p className="p-kicker">Good to know</p><h2>Before we<br />get started.</h2><a className="p-textlink" href="#proposal">Ask about your project <Arrow /></a></div>
+            <div>{faq.items.filter(item => item.q !== "Who made the pictures on this page?").map(item => <details key={item.q}><summary>{item.q}<span aria-hidden="true">+</span></summary><p>{item.a}</p></details>)}</div>
+          </div>
+        </section>
+
+        <section className="p-section p-contact" id="proposal"><span id="contact" className="p-contact-anchor" />
+          <div className="p-wrap p-contact-grid">
+            <div className="p-contact-copy"><p className="p-kicker"><span className="p-dot" /> Your next project</p><h2>Let’s build<br /><em>what’s next.</em></h2><p>{form.text}</p><div className="p-contact-social">{socials.map(social => <a key={social.label} href={social.href} target="_blank" rel="noreferrer">{social.label} <Arrow diagonal /></a>)}</div></div>
+            <ProjectBrief />
+          </div>
+        </section>
+      </main>
+      <footer className="p-footer"><div className="p-wrap"><Brand /><p>© {new Date().getFullYear()} 888 Marketing · Bay Area, California</p><div><a href="#top">Back to top ↑</a><a href="/faq">FAQ</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="https://www.youtube.com/@88eightmarketing" target="_blank" rel="noreferrer">YouTube</a><a href="https://www.threads.com/@88eightmarketing" target="_blank" rel="noreferrer">Threads</a></div></div></footer>
+    </div>
+  );
+}
