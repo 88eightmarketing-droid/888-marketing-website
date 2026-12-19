@@ -1,37 +1,35 @@
 import type { Metadata } from "next";
-import { Anton, Inter } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
-import Opener from "@/site/Opener";
 
-// Anton is kept only for the archived sections still in the tree; it is not preloaded.
-const anton = Anton({ variable: "--font-anton", subsets: ["latin"], weight: "400", preload: false });
-// Variable Inter with its optical-size axis: at headline sizes it draws its tighter display cut.
-const inter = Inter({ variable: "--font-inter", subsets: ["latin"], axes: ["opsz"] });
+// Use the checked-in font masters: reproducible builds without external font requests.
+const anton = localFont({ src: "./fonts/Anton-Regular.ttf", variable: "--font-anton", weight: "400", preload: false, display: "swap" });
+const inter = localFont({ src: "./fonts/InterTight-Medium.ttf", variable: "--font-inter", weight: "500", display: "swap" });
 
 const SITE = "https://888marketing.net";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
-  title: { default: "888 Marketing — Design studio for websites and brands", template: "%s · 888 Marketing" },
-  description: "888 Marketing is a design studio. We design and build websites, brand identities and the photography behind them for businesses that intend to lead their market.",
+  title: { default: "888 Marketing — Websites, Brands & Business Systems", template: "%s · 888 Marketing" },
+  description: "888 Marketing is an independent Bay Area design and technology studio building custom websites, brand identities, content, local search and business systems.",
   keywords: ["web design studio", "brand identity", "website design and development", "Bay Area web design", "small business branding"],
   openGraph: {
     type: "website",
     url: SITE,
     siteName: "888 Marketing",
-    title: "888 Marketing — Design studio for websites and brands",
-    description: "888 Marketing is a design studio. We design and build websites, brand identities and the photography behind them for businesses that intend to lead their market.",
+    title: "888 Marketing — Websites, Brands & Business Systems",
+    description: "888 Marketing is an independent Bay Area design and technology studio building custom websites, brand identities, content, local search and business systems.",
   },
-  twitter: { card: "summary_large_image", title: "888 Marketing — Design studio for websites and brands", description: "888 Marketing is a design studio. We design and build websites, brand identities and the photography behind them for businesses that intend to lead their market." },
+  twitter: { card: "summary_large_image", title: "888 Marketing — Websites, Brands & Business Systems", description: "888 Marketing is an independent Bay Area design and technology studio building custom websites, brand identities, content, local search and business systems." },
+  alternates: { canonical: SITE },
   // This site exists to be found (the inverse of agency-previews).
   robots: { index: true, follow: true },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={[anton.variable, inter.variable, "antialiased"].join(" ")} suppressHydrationWarning>
+    <html lang="en" className={[anton.variable, inter.variable, "antialiased"].join(" ")}>
       <body className="font-sans">
-        <Opener />
         {children}
       </body>
     </html>
