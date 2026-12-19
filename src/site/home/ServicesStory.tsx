@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { cta, services } from "@/data/site";
-import { PhonePlayer } from "./Device";
+import Image from "next/image";
+import { serviceVisuals } from "@/data/portfolio";
 
 /**
  * The services as a pinned story. On desktop the picture column holds still
@@ -102,57 +103,9 @@ export default function ServicesStory() {
   );
 }
 
-/**
- * What each service looks like when we do it — our own work, not stock:
- * the client sites on a phone, Plumbing Art's real posts for content, and for
- * brand a film animated from its real logo files (public/made).
- */
+/** Shared visual data prevents the legacy layout from resurfacing retired creative. */
 function ServiceVisual({ id }: { id: string }) {
-  if (id === "websites") {
-    return (
-      <div className="absolute inset-0 flex items-center justify-center pb-[8%]">
-        <PhonePlayer className="h-[78%]" />
-      </div>
-    );
-  }
-  if (id === "content") {
-    return (
-      <div className="absolute inset-0 flex items-center justify-center pb-[10%]">
-        <div className="relative h-[66%] w-full">
-          <Piece src="/made/pa-insta.webp" alt="An Instagram post we made for Plumbing Art" className="left-[14%] top-[8%] -rotate-[8deg]" />
-          <Piece src="/made/pa-flyer.webp" alt="A flyer we made for Plumbing Art" className="left-[34%] top-0 z-10 rotate-[1deg]" />
-          <Piece src="/made/pa-live.webp" alt="A launch post we made for Plumbing Art" className="left-[54%] top-[8%] rotate-[8deg]" />
-        </div>
-      </div>
-    );
-  }
-  if (id === "google") {
-    return (
-      <picture>
-        <source srcSet="/brand/w-pin.avif" type="image/avif" />
-        <img src="/brand/w-pin.jpg" alt="A red map pin on a white studio floor" loading="lazy" className="absolute inset-0 h-full w-full object-cover mix-blend-multiply" />
-      </picture>
-    );
-  }
-  // Brand: a short film animated from Plumbing Art's real logo files (scripts/record-brand-film.mjs).
-  return (
-    <video
-      src="/made/plumbingart-brand.mp4"
-      poster="/made/plumbingart-brand.jpg"
-      className="absolute inset-0 h-full w-full object-cover"
-      autoPlay
-      muted
-      loop
-      playsInline
-      preload="metadata"
-      aria-label="Plumbing Art's brand, designed by 888: the seal, the wordmark, its colours and its posts"
-    />
-  );
-}
-
-function Piece({ src, alt, className }: { src: string; alt: string; className: string }) {
-  return (
-    // eslint-disable-next-line @next/next/no-img-element -- content we made, from the client's package
-    <img src={src} alt={alt} loading="lazy" className={`absolute aspect-[4/5] h-full rounded-[12px] object-cover shadow-[0_40px_60px_-30px_rgba(0,0,0,.55)] ${className}`} />
-  );
+  const visual = serviceVisuals[id];
+  if (!visual) return null;
+  return <Image src={visual.image} alt={visual.alt} fill sizes="(max-width: 767px) 90vw, 55vw" className="object-contain" />;
 }

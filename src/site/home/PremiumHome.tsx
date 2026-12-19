@@ -1,10 +1,11 @@
 import Image from "next/image";
 import { faq, form, process, promises, services, socials, systems } from "@/data/site";
-import { additionalWork, portfolio, systemCases } from "@/data/portfolio";
+import { additionalWork, portfolio, serviceVisuals, systemCases } from "@/data/portfolio";
 import ProjectBrief from "./ProjectBrief";
+import ProjectMedia from "./ProjectMedia";
+import Showreel from "./Showreel";
 import "./premium.css";
 
-const serviceImages = ["/showcase/plumbingart-desktop.jpg", "/brand/local-search-phone.jpg", "/made/pa-insta.webp", "/made/plumbingart-brand.jpg"];
 
 function Arrow({ diagonal = false }: { diagonal?: boolean }) {
   return <span aria-hidden="true">{diagonal ? "↗" : "→"}</span>;
@@ -42,15 +43,12 @@ export default function PremiumHome() {
               <div className="p-art-orbit" aria-hidden="true" />
               <a className="p-hero-screen" href="#project-carnitas" aria-label="Explore the Carnitas El Rincón project">
                 <div className="p-window-bar"><span /><span /><span /><small>carnitaselrincon.com</small></div>
-                <div className="p-screen-image p-rincon-visual">
-                  <div className="p-rincon-brand"><Image src="/showcase/carnitas-logo.webp" alt="Carnitas El Rincón logo" width={460} height={513} sizes="(max-width: 780px) 24vw, 16vw" /></div>
-                  <Image className="p-rincon-food" src="/showcase/carnitas-hero.webp" alt="Signature carnitas taco" width={1172} height={900} preload sizes="(max-width: 780px) 52vw, 33vw" />
-                </div>
+                <div className="p-screen-image"><Image src="/showcase/carnitas-desktop.jpg" alt="Carnitas El Rincón restaurant commerce website" width={1280} height={800} preload sizes="(max-width: 780px) 86vw, 55vw" /></div>
               </a>
               <a className="p-hero-phone" href="#project-frenemies" aria-label="Explore the Frenemies project">
                 <Image src="/showcase/frenemies-phone.jpg" alt="Frenemies mobile website" width={540} height={1168} sizes="(max-width: 780px) 26vw, 16vw" />
               </a>
-              <div className="p-art-caption"><span className="p-dot" /> Selected digital experiences</div>
+              <div className="p-art-caption"><Showreel /></div>
             </div>
           </div>
           <div className="p-wrap p-hero-foot"><span>Strategy / Design / Technology</span><a href="#work">Scroll to explore <span aria-hidden="true">↓</span></a></div>
@@ -59,29 +57,16 @@ export default function PremiumHome() {
 
         <section className="p-section p-work" id="work">
           <div className="p-wrap">
-            <div className="p-section-heading"><div><p className="p-kicker">Selected work</p><h2>Work with<br />a point of view.</h2></div><p>Websites, commerce and digital experiences across industries. Explore the projects on their own domains.</p></div>
+            <div className="p-section-heading"><div><p className="p-kicker">Selected work</p><h2>Work with<br />a point of view.</h2></div><p>Every project has its own point of view. Play the website films or experience the full sites live.</p></div>
             <div className="p-project-grid">
               {portfolio.map((piece) => (
                 <article className="p-project" key={piece.key} id={`project-${piece.key}`}>
-                  <a className={`p-project-image p-project-${piece.type}`} style={{ backgroundColor: piece.color }} href={piece.url} target="_blank" rel="noreferrer" aria-label={`Visit ${piece.name} website`}>
-                    {piece.type === "carnitas" ? (
-                      <div className="p-rincon-visual p-rincon-card">
-                        <div className="p-rincon-brand"><Image src="/showcase/carnitas-logo.webp" alt="Carnitas El Rincón logo" width={460} height={513} sizes="(max-width: 780px) 28vw, 16vw" /></div>
-                        <Image className="p-rincon-food" src={piece.image} width={1172} height={900} alt={piece.alt} sizes="(max-width: 780px) 55vw, 31vw" />
-                      </div>
-                    ) : piece.type === "artwork" ? (
-                      <Image className="p-project-artwork-img" src={piece.image} fill alt={piece.alt} sizes="(max-width: 780px) 90vw, 45vw" />
-                    ) : (
-                      <div className="p-project-browser"><div className="p-project-domain">{new URL(piece.url).hostname.replace(/^www\./, "")}</div><Image src={piece.image} width={1280} height={800} alt={piece.alt} sizes="(max-width: 780px) 75vw, 37vw" /></div>
-                    )}
-                    <span className="p-project-arrow"><Arrow diagonal /></span>
-                  </a>
+                  <ProjectMedia project={piece} />
                   <div className="p-project-meta"><div><h3>{piece.name}</h3><p>{piece.kind}</p></div><a href={piece.url} target="_blank" rel="noreferrer" aria-label={`Visit ${piece.name} website`}>Visit site <Arrow diagonal /></a></div>
                 </article>
               ))}
             </div>
             <aside className="p-more-work" aria-label="Additional work"><h3>More client work.</h3><div>{additionalWork.map(({ name, url }) => <a key={url} href={url} target="_blank" rel="noreferrer">{name} <Arrow diagonal /></a>)}</div></aside>
-            <div className="p-reel"><div><p className="p-kicker">Brand in motion</p><h3>Made to move.</h3><p>Plumbing Art — an identity built across every touchpoint.</p></div><video controls playsInline preload="none" poster="/made/plumbingart-brand.jpg" aria-label="Plumbing Art brand identity showcase"><source src="/made/plumbingart-brand.mp4" type="video/mp4" /><p>Your browser cannot play this video.</p></video></div>
           </div>
         </section>
 
@@ -94,7 +79,7 @@ export default function PremiumHome() {
                 <h3>{project.name}</h3>
                 <p className="p-case-description">{project.description}</p>
                 <ol className="p-case-workflow" aria-label={`${project.name} workflow`}>{project.workflow.map((step) => <li key={step}>{step}</li>)}</ol>
-                <a className="p-case-link" href={project.url} {...(project.url.startsWith("https://") ? { target: "_blank", rel: "noreferrer" } : {})}>{project.link} <Arrow diagonal={project.url.startsWith("https://")} /></a>
+                <a className="p-case-link" aria-label={`${project.link}: ${project.name}`} href={project.url} {...(project.url.startsWith("https://") ? { target: "_blank", rel: "noreferrer" } : {})}>{project.link} <Arrow diagonal={project.url.startsWith("https://")} /></a>
               </article>)}
             </div>
             <h3 className="p-capability-title">What we engineer</h3>
@@ -109,7 +94,17 @@ export default function PremiumHome() {
           <div className="p-wrap">
             <div className="p-section-heading"><div><p className="p-kicker">What we do</p><h2>One creative partner.<br />More possibilities.</h2></div><p>Design, visibility, and content working together—not disconnected services.</p></div>
             <div className="p-service-grid">
-              {services.items.map((service, i) => <article className="p-service" key={service.id}><div className="p-service-image"><Image src={serviceImages[i]} alt={i === 0 ? "Custom Plumbing Art website" : i === 1 ? "A hand selecting a location marker on a smartphone map" : i === 2 ? "Social content created for Plumbing Art" : "Plumbing Art brand identity"} fill sizes="(max-width: 600px) 90vw, (max-width: 1000px) 45vw, 25vw" /></div><div className="p-service-copy"><p className="p-kicker">{service.kicker}</p><h3>{service.title}</h3><p>{service.body}</p><ul>{service.points.map(point => <li key={point}>{point}</li>)}</ul></div></article>)}
+              {services.items.map(service => {
+                const visual = serviceVisuals[service.id];
+                return <article className="p-service" key={service.id}>
+                  <a className={`p-service-image p-service-${visual.mode}`} href={visual.url} target="_blank" rel="noreferrer" aria-label={visual.caption}>
+                    <Image src={visual.image} alt={visual.alt} fill sizes="(max-width: 630px) 90vw, 45vw" />
+                    <span className="p-service-media-link" aria-hidden="true">↗</span>
+                  </a>
+                  <p className="p-visual-caption">{visual.caption}</p>
+                  <div className="p-service-copy"><p className="p-kicker">{service.kicker}</p><h3>{service.title}</h3><p>{service.body}</p><ul>{service.points.map(point => <li key={point}>{point}</li>)}</ul></div>
+                </article>;
+              })}
             </div>
           </div>
         </section>
