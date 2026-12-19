@@ -151,7 +151,7 @@ export const work: { title: string; text: string; pieces: Piece[] } = {
   // The first six are the opening showcase, in the owner's order (2026-11-08);
   // their recordings are public/showcase/<key>-desktop|phone.mp4 (scripts/record-showcase.mjs).
   pieces: [
-    { key: "getkickz", name: "GetKickz", kind: "Streetwear retail", url: "https://getkickz.com", domain: "getkickz.com" },
+    { key: "getkickz", name: "GetKickz", kind: "Sneaker release calendar & drops", url: "https://getkickz.com", domain: "getkickz.com" },
     { key: "classeskin", name: "Classé Skin & Sculpt", kind: "Wellness studio · San Jose", url: "https://www.classeskin.com", domain: "classeskin.com" },
     { key: "jellyceeblends", name: "JellyCee Blends", kind: "Barber & colorist · San Francisco", url: "https://jellyceeblends.com", domain: "jellyceeblends.com" },
     { key: "tree4less", name: "Trees 4 Less", kind: "Tree service · Monterey County", url: "https://www.tree4less.com", domain: "tree4less.com" },

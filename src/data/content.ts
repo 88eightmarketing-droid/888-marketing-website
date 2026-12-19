@@ -70,7 +70,7 @@ export const work = {
   note: "Same day, and you owe nothing to look at it.",
   pieces: [
     { url: "https://classeskin.com", domain: "classeskin.com", name: "Classé Skin & Sculpt", kind: "Wellness · San Jose", note: "A treatment menu people actually read, and a booking path that does not make anyone hunt for it.", shot: "/work/classeskin.webp" },
-    { url: "https://getkickz.com", domain: "getkickz.com", name: "GetKickz", kind: "Retail · Streetwear", note: "Built around the drop. The thing that matters is above the fold and everything else gets out of its way.", shot: "/work/getkickz.webp" },
+    { url: "https://getkickz.com", domain: "getkickz.com", name: "GetKickz", kind: "Streetwear · Release calendar", note: "Sneaker release dates with direct retailer links and GetKickz’ own streetwear drops—engineered for speed above the fold.", shot: "/work/getkickz.webp" },
   ],
 };
 

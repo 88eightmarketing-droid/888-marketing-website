@@ -45,8 +45,8 @@ export default function PremiumHome() {
                 <div className="p-window-bar"><span /><span /><span /><small>carnitaselrincon.com</small></div>
                 <div className="p-screen-image"><Image src="/showcase/carnitas-desktop.jpg" alt="Carnitas El Rincón restaurant commerce website" width={1280} height={800} preload sizes="(max-width: 780px) 86vw, 55vw" /></div>
               </a>
-              <a className="p-hero-phone" href="#project-frenemies" aria-label="Explore the Frenemies project">
-                <Image src="/showcase/frenemies-phone.jpg" alt="Frenemies mobile website" width={540} height={1168} sizes="(max-width: 780px) 26vw, 16vw" />
+              <a className="p-hero-phone" href="#project-carnitas" aria-label="Explore the Carnitas El Rincón mobile experience">
+                <Image src="/showcase/carnitas-phone.jpg" alt="Carnitas El Rincón mobile ordering website" width={540} height={1168} preload sizes="(max-width: 780px) 26vw, 16vw" />
               </a>
               <div className="p-art-caption"><Showreel /></div>
             </div>
