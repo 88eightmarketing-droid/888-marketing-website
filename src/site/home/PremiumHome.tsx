@@ -68,6 +68,7 @@ export default function PremiumHome() {
                 </article>
               ))}
             </div>
+            <aside className="p-more-work" aria-label="More live client websites"><h3>More work, live online.</h3><div>{[["Carnitas El Rincón", "https://carnitaselrincon.com"], ["Frenemies Game Truck", "https://frenemiesinabox.com"], ["Law Offices of Daniel G. Herns", "https://danielhernslaw.com"], ["Trail Pushers", "https://trailpushers.vercel.app"]].map(([name, url]) => <a key={url} href={url} target="_blank" rel="noreferrer">{name} <Arrow diagonal /></a>)}</div></aside>
             <div className="p-reel"><div><p className="p-kicker">Brand in motion</p><h3>Made to move.</h3><p>Plumbing Art — an identity built across every touchpoint.</p></div><video controls playsInline preload="none" poster="/made/plumbingart-brand.jpg" aria-label="Plumbing Art brand identity showcase"><source src="/made/plumbingart-brand.mp4" type="video/mp4" /><p>Your browser cannot play this video.</p></video></div>
           </div>
         </section>
@@ -106,14 +107,14 @@ export default function PremiumHome() {
           </div>
         </section>
 
-        <section className="p-section p-contact" id="proposal">
+        <section className="p-section p-contact" id="proposal"><span id="contact" className="p-contact-anchor" />
           <div className="p-wrap p-contact-grid">
             <div className="p-contact-copy"><p className="p-kicker"><span className="p-dot" /> Your next project</p><h2>Let’s build<br /><em>what’s next.</em></h2><p>{form.text}</p><div className="p-contact-social">{socials.map(social => <a key={social.label} href={social.href} target="_blank" rel="noreferrer">{social.label} <Arrow diagonal /></a>)}</div></div>
             <ProjectBrief />
           </div>
         </section>
       </main>
-      <footer className="p-footer"><div className="p-wrap"><Brand /><p>© {new Date().getFullYear()} 888 Marketing · Bay Area, California</p><div><a href="#top">Back to top ↑</a><a href="#faq">FAQ</a></div></div></footer>
+      <footer className="p-footer"><div className="p-wrap"><Brand /><p>© {new Date().getFullYear()} 888 Marketing · Bay Area, California</p><div><a href="#top">Back to top ↑</a><a href="/faq">FAQ</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="https://www.youtube.com/@88eightmarketing" target="_blank" rel="noreferrer">YouTube</a><a href="https://www.threads.com/@88eightmarketing" target="_blank" rel="noreferrer">Threads</a></div></div></footer>
     </div>
   );
 }

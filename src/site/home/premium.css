@@ -248,3 +248,12 @@
   .p-hero-art { animation: p-enter .82s .07s cubic-bezier(.2,.7,.2,1) both; }
   @keyframes p-enter { from { opacity: .15; translate: 0 16px; } to { opacity: 1; translate: 0 0; } }
 }
+
+.p-more-work { margin: 42px 0 28px; padding: 22px 0; border-top: 1px solid #bbc1b9; border-bottom: 1px solid #bbc1b9; }
+.p-more-work h3 { font-size: 22px; font-weight: 650; margin-bottom: 14px; }
+.p-more-work > div { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 32px; }
+.p-more-work a { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; font-size: 15px; }
+.p-more-work a:hover { text-decoration: underline; }
+.p-contact-anchor { display: block; scroll-margin-top: 135px; }
+.p-footer .p-wrap > div { flex-wrap: wrap; }
+@media (max-width: 600px) { .p-more-work > div { grid-template-columns: 1fr; } }
