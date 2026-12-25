@@ -5,7 +5,7 @@ import { ReadingPage } from "../legal";
 
 export const metadata: Metadata = { title: "Terms", description: "The terms for using 888marketing.net. Client work is covered by its own written proposal and agreement.", alternates: { canonical: "/terms" } };
 export default function Terms() {
-  return <ReadingPage title="Terms" updated="20 November 2026">
+  return <ReadingPage title="Terms" updated="November 20, 2026">
     <p>These terms cover using 888marketing.net. Work we do for a business is covered by the written proposal and agreement for that project, not by this page.</p>
     <h2>Proposals</h2>
     <p>A proposal is free. Nothing is charged until you agree to a written proposal. The price in it is the price.</p>

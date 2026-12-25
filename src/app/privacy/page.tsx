@@ -5,7 +5,7 @@ import { ReadingPage } from "../legal";
 
 export const metadata: Metadata = { title: "Privacy", description: "What 888 Marketing collects on 888marketing.net, what we do with it, and how to have it corrected or deleted.", alternates: { canonical: "/privacy" } };
 export default function Privacy() {
-  return <ReadingPage title="Privacy" updated="24 December 2026">
+  return <ReadingPage title="Privacy" updated="December 24, 2026">
     <p>This page says what 888 Marketing collects on 888marketing.net and what we do with it.</p>
     <h2>What we collect</h2>
     <p>Only what you type into the proposal form: your name, your business, your email, your phone number if you give it, and your message. The form sends it to us by email so we can reply.</p>
