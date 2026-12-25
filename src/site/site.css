@@ -8,6 +8,7 @@
 .p-nav { gap: clamp(16px, 2.2vw, 36px); }
 .p-nav a { white-space: nowrap; }
 .premium [id] { scroll-margin-top: 104px; }
+.premium section[id] { scroll-margin-top: 82px; }
 
 /* Phone and tablet menu */
 .s-menu { display: none; position: relative; }
@@ -198,6 +199,7 @@
   .s-footer-grid { grid-template-columns: repeat(3, 1fr); }
   .s-footer-about { grid-column: 1 / -1; }
 }
+@media (max-width: 780px) { .premium section[id] { scroll-margin-top: 66px; } }
 @media (max-width: 860px) {
   .s-services, .s-also, .s-trio, .s-hero-inner.has-art, .s-row, .s-safe, .s-group, .s-story, .s-next > .p-wrap, .s-answers, .s-others > .p-wrap, .s-facts dl { grid-template-columns: minmax(0, 1fr); }
   .s-row:nth-child(even) .s-row-art { order: 0; }

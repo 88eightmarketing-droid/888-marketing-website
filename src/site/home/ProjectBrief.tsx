@@ -56,7 +56,12 @@ export default function ProjectBrief() {
     } catch { /* storage unavailable: the form still works */ }
   }, [draft, status]);
 
-  useEffect(() => { if (status === "sent") done.current?.focus(); }, [status]);
+  // The form is taller than the thank-you, so bring the thank-you back into view after the page shrinks.
+  useEffect(() => {
+    if (status !== "sent") return;
+    done.current?.focus({ preventScroll: true });
+    done.current?.scrollIntoView({ block: "center" });
+  }, [status]);
 
   function set(key: keyof Draft, value: string) {
     // Changed words make a new request.
