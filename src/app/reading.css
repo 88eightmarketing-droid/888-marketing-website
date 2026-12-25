@@ -2,7 +2,8 @@
 .reading nav,.reading footer { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap: 14px; border-bottom:1px solid #d9dedb; padding: 0 0 20px; font-size:14px; }
 .reading a { color: inherit; text-decoration: underline; text-underline-offset: 4px; }
 .reading .reading-brand { font-size:23px; font-weight:700; text-decoration:none; letter-spacing:-.05em; }
-.reading-brand span { color:#62774d; }
+.reading-brand { display:inline-flex; align-items:center; gap:9px; min-height:44px; }
+.reading-mark { height:24px; width:auto; }
 .reading h1 { font-size:clamp(48px,8vw,80px); line-height:1; letter-spacing:-.075em; margin:60px 0 22px; }
 .reading .reading-date { color:#555d55; font-size:14px; }
 .reading-content { margin-top:40px; }
@@ -12,3 +13,5 @@
 .reading-content summary { font-weight:700; cursor:pointer; }
 .reading-content details p { padding-top:16px; }
 .reading footer { margin-top:48px; padding:20px 0; border-top:1px solid #d9dedb; border-bottom:0; justify-content:flex-start; gap:24px; }
+
+.reading nav a,.reading footer a { min-height:44px; display:inline-flex; align-items:center; }

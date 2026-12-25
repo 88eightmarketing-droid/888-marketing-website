@@ -30,3 +30,12 @@ test("bounded decoder rejects oversized payload without Content-Length", async (
   const request = new Request("https://888marketing.net/api/contact", { method: "POST", body: "X".repeat(MAX_ENQUIRY_BYTES + 1) });
   await assert.rejects(readEnquiry(request), RangeError);
 });
+
+test("a well-formed request id is kept, anything else is dropped", () => {
+  const base = { name: "A", business: "B", email: "a@b.co", message: "Hi" };
+  const id = "3f2504e0-4f89-41d3-9a0c-0305e82c3301";
+  const good = parseEnquiry({ ...base, requestId: id.toUpperCase() });
+  assert.ok(good.ok && good.enquiry.requestId === id);
+  const bad = parseEnquiry({ ...base, requestId: "x\r\ny" });
+  assert.ok(bad.ok && !("requestId" in bad.enquiry));
+});

@@ -1,10 +1,11 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { ImageResponse } from "next/og";
+import { EIGHT, GAP, STROKE, VIEWBOX } from "@/brand/mark";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const alt = "888 Marketing — brand, digital and engineering.";
+export const alt = "888 Marketing. We build what your business runs on.";
 
 export default async function OpengraphImage() {
   const dir = path.join(process.cwd(), "src/app");
@@ -18,13 +19,13 @@ export default async function OpengraphImage() {
       <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", backgroundColor: "#111311", color: "#f4f1eb", padding: "48px 52px", fontFamily: "Inter Tight" }}>
         <div style={{ width: 543, height: 534, display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-            <div style={{ display: "flex", fontSize: 44, letterSpacing: -3 }}>888<span style={{ color: "#ff785a" }}>.</span></div>
+            <svg width="98" height="52" viewBox={VIEWBOX} fill="none" stroke="#f4f1eb" strokeWidth={STROKE} strokeLinecap="round" strokeLinejoin="round"><path d={EIGHT} /><path d={EIGHT} transform={`translate(${GAP})`} /><path d={EIGHT} transform={`translate(${2 * GAP})`} /></svg>
             <div style={{ fontFamily: "Geist Mono", fontSize: 16, letterSpacing: 2, color: "#b8bcb2" }}>MARKETING</div>
           </div>
-          <div style={{ display: "flex", flexDirection: "column", fontSize: 92, lineHeight: 0.95, letterSpacing: -4 }}>
-            <div>Brand.</div><div>Digital.</div><div style={{ color: "#ff785a" }}>Engineering.</div>
+          <div style={{ display: "flex", flexDirection: "column", fontSize: 88, lineHeight: 0.95, letterSpacing: -4 }}>
+            <div>We build</div><div>what your</div><div>business</div><div style={{ color: "#ff785a" }}>runs on.</div>
           </div>
-          <div style={{ fontFamily: "Geist Mono", fontSize: 16, letterSpacing: 1, color: "#b8bcb2" }}>INDEPENDENT CREATIVE &amp; TECHNOLOGY STUDIO</div>
+          <div style={{ fontFamily: "Geist Mono", fontSize: 16, letterSpacing: 1, color: "#b8bcb2" }}>SOFTWARE / WEBSITES / MARKETING</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", width: 553, padding: 9, backgroundColor: "#2b302a", border: "1px solid #73766b", borderRadius: 16 }}>
           <div style={{ display: "flex", color: "#ddddd4", fontFamily: "Geist Mono", justifyContent: "center", fontSize: 13, padding: "7px 0 12px" }}>carnitaselrincon.com</div>

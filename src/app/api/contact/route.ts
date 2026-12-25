@@ -14,8 +14,9 @@ export async function POST(request: Request) {
   }
   const parsed = parseEnquiry(body);
   if (!parsed.ok) return NextResponse.json({ error: parsed.error }, { status: 400 });
-  const { name, business, email, phone, message } = parsed.enquiry;
-  const reference = crypto.randomUUID();
+  const { name, business, email, phone, message, requestId } = parsed.enquiry;
+  // The same request sent twice keeps one reference and is delivered once.
+  const reference = requestId ?? crypto.randomUUID();
   // Do not print names, email addresses, phone numbers or project details to operational logs.
   // Failed requests stay visible and retryable in the visitor's form.
   const failure = (reason: string, status: number, error: string) => {
@@ -29,7 +30,7 @@ export async function POST(request: Request) {
       from, to: [to], replyTo: email,
       subject: `New enquiry — ${business}`,
       text: [`Reference: ${reference}`, `Business: ${business}`, `Name: ${name}`, `Email: ${email}`, `Phone: ${phone || "—"}`, "", message].join("\n"),
-    });
+    }, { idempotencyKey: `enquiry-${reference}` });
     if (error || !data?.id) return failure("mail provider did not confirm acceptance", 502, "We could not send your message. Please retry.");
     console.info("ENQUIRY ACCEPTED", { reference });
     return NextResponse.json({ ok: true });

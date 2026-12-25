@@ -22,6 +22,10 @@
  * (Apple-style tiles).
  */
 
+import { cta as offer } from "./company";
+
+export const cta = "Get a free proposal";
+
 export const nav = [
   { label: "Services", href: "#services" },
   { label: "Systems", href: "#systems" },
@@ -30,7 +34,6 @@ export const nav = [
   { label: "FAQ", href: "#faq" },
 ];
 
-export const cta = "Get a free proposal";
 
 export const hero = {
   eyebrow: "Websites · Google · Content · Brand",
@@ -43,7 +46,7 @@ export const form = {
   text: "Tell us about the business. We reply with a plan and one price, in writing.",
   needs: ["A new website", "Google, Maps and listings", "Photos and video", "Logo and brand", "Not sure yet"],
   button: "Get my free proposal",
-  small: "No obligation. Nothing is charged before you agree to a written proposal.",
+  small: offer.small,
 };
 
 export const clients = {
@@ -69,8 +72,8 @@ export const services: { title: string; text: string; items: Service[] } = {
       id: "websites",
       kicker: "Websites",
       title: "A website that wins the call.",
-      body: "Designed from scratch for your business, fast on a phone, with one clear action on every screen: call, book or order. Built in-house and hosted by us.",
-      points: ["Custom design, never a template", "Fast on a phone, found on Google", "Booking, menus and ordering", "Hosting and care after launch"],
+      body: "Designed for your business, fast on a phone, with one clear action on every screen: call, book or order. Built in-house and hosted by us.",
+      points: ["Designed around your business", "Fast on a phone, found on Google", "Booking, menus and ordering", "Hosting and care after launch"],
       image: "laptop",
       alt: "A phone playing the client sites we built",
     },
@@ -163,7 +166,7 @@ export const process = {
   title: "From first call to live, in four steps.",
   steps: [
     { n: "01", title: "Talk", body: "A short call about the business, the customer and what you want to change." },
-    { n: "02", title: "Written proposal", body: "The plan, the timeline and one price. Free, and yours to keep either way." },
+    { n: "02", title: "Written proposal", body: offer.proposalStep },
     { n: "03", title: "Design and build", body: "Shown on your phone as it takes shape, the way your customers will see it." },
     { n: "04", title: "Launch and care", body: "Live on your domain, listings connected, and looked after from then on." },
   ],
@@ -174,7 +177,7 @@ export const promises = {
   items: [
     { title: "One price, before any work", body: "The proposal names the price. It does not move." },
     { title: "Your domain, in your name", body: "Registered to you, not to us." },
-    { title: "The site is yours", body: "Everything another developer would need is handed over." },
+    { title: "Your website is yours", body: "Everything another developer would need is handed over." },
     { title: "Renewal price up front", body: "Hosting after the first year is on the proposal, before you sign." },
   ],
 };
@@ -182,9 +185,11 @@ export const promises = {
 export const faq = {
   title: "Questions.",
   items: [
-    { q: "What does a project cost?", a: "It depends on what the business needs. After a first conversation you get a written proposal with the scope, the timeline and one price, before any work starts. The proposal is free." },
+    { q: "What does a project cost?", a: "It depends on what the business needs. After a first conversation you get a written proposal with the scope, the timeline and one price, before any work starts." + offer.costAnswer },
     { q: "How long does it take?", a: "The proposal gives you the timeline in writing. Most of the waiting on a project is for photographs and decisions, so we plan around both from the start." },
-    { q: "Do I own it?", a: "Yes. The domain is registered in your name, the site is yours, and we hand over everything another developer would need to take it on." },
+    { q: "Do I own it?", a: "Your website, yes. The domain is registered in your name, the site is yours, and we hand over everything another developer would need to take it on. Some software, like Angeles OS, is proprietary to 888 and you use it as a service. The proposal says which is which before you sign." },
+    { q: "Do you make your own software?", a: "Yes. Angeles OS runs restaurant orders, DelfinaOS runs property jobs, and Studio 8 runs 888 itself. All three are in use today. FamilySignal, our family emergency app, is in early access." },
+    { q: "What happens if something breaks?", a: "You call the people who built it. Support runs in business hours, Pacific time. The version before the last change is kept, so we can go back to it while we fix the problem." },
     { q: "Is business email included?", a: "No. If you want an address at your own domain, we connect Google Workspace for you. You pay Google directly for the mailbox, so it is yours and not tied to us." },
     { q: "Do you run Google Ads?", a: "Yes, when they make sense for the business. We set them up, run them and show you what the money did. We will tell you if ads are not worth it yet." },
     { q: "Who made the pictures on this page?", a: "We did — art-directed and generated for this campaign. We make the same kind of imagery for clients, alongside real photography of your work." },

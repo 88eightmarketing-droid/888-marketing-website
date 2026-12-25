@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { company } from "@/data/company";
 import { ReadingPage } from "../legal";
 
-export const metadata: Metadata = { title: "Terms", alternates: { canonical: "/terms" } };
+export const metadata: Metadata = { title: "Terms", description: "The terms for using 888marketing.net. Client work is covered by its own written proposal and agreement.", alternates: { canonical: "/terms" } };
 export default function Terms() {
   return <ReadingPage title="Terms" updated="20 November 2026">
     <p>These terms cover using 888marketing.net. Work we do for a business is covered by the written proposal and agreement for that project, not by this page.</p>
@@ -13,6 +14,6 @@ export default function Terms() {
     <h2>This site</h2>
     <p>The site is provided as it is. Don’t copy its design, film or code for your own use.</p>
     <h2>Contact</h2>
-    <p>Use the form on the <Link href="/#proposal">home page</Link>, or message <a href="https://www.instagram.com/88eightmarketing/">@88eightmarketing</a> on Instagram.</p>
+    <p>Use the form on the <Link href="/#proposal">home page</Link>, or call <a href={company.phoneHref}>{company.phone}</a>, write to <a href={`mailto:${company.email}`}>{company.email}</a>, or message <a href="https://www.instagram.com/88eightmarketing/">@88eightmarketing</a> on Instagram.</p>
   </ReadingPage>;
 }

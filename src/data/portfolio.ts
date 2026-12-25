@@ -23,41 +23,6 @@ export const portfolio: readonly PortfolioProject[] = [
   { key: "tree4less", name: "Trees 4 Less", kind: "Tree service · Website", url: "https://www.tree4less.com", image: "/showcase/tree4less-desktop.jpg", alt: "Trees 4 Less desktop website", color: "#2D453B" },
 ];
 
-export const systemCases = [
-  {
-    name: "DELFINA Property Solutions",
-    industry: "Property services",
-    description: "A customer-facing digital platform that brings property care, agent services, drone and media services together in one place.",
-    workflow: ["Discover services", "Request work", "Coordinate delivery"],
-    url: "https://delfinasolutions.com",
-    link: "Explore website",
-  },
-  {
-    name: "DelfinaOS",
-    industry: "Property operations",
-    description: "An operating platform for property service workflows, from job coordination and quotations to field execution and client reporting.",
-    workflow: ["Requests & quotes", "Work orders", "Client reporting"],
-    url: "#proposal",
-    link: "Discuss a similar system",
-  },
-  {
-    name: "AngelesOS",
-    industry: "Restaurant operations",
-    description: "Restaurant software developed around the Carnitas El Rincón operation, connecting digital ordering and location-level workflows.",
-    workflow: ["Online ordering", "Location routing", "Store operations"],
-    url: "#proposal",
-    link: "Discuss a similar system",
-  },
-  {
-    name: "FortisOne West",
-    industry: "Construction intelligence",
-    description: "A private workspace designed to help teams discover work opportunities, assess locations and review project plans.",
-    workflow: ["Discover work", "Assess the site", "Review plans"],
-    url: "#proposal",
-    link: "Discuss a similar system",
-  },
-] as const;
-
 export const additionalWork = [
   { name: "Trail Pushers", url: "https://trailpushers.vercel.app" },
 ] as const;

@@ -1,0 +1,78 @@
+/* Drawn system examples. Sizes follow the box they sit in, not the screen. */
+.m-figure { margin: 0; container-type: inline-size; width: 100%; }
+.m-window, .m-phone { background: #1b1817; color: #f5f2ec; border: 1px solid rgba(245, 242, 236, .2); border-radius: 14px; padding: 14px; box-shadow: 0 30px 70px -30px rgba(8, 5, 4, .7); font-size: 13px; line-height: 1.35; }
+.m-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 2px 4px 12px; }
+.m-bar b { font-size: 15px; letter-spacing: -.01em; }
+.m-bar small { font-family: var(--p-font-mono); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: #c7c1b8; border: 1px solid rgba(245, 242, 236, .24); border-radius: 99px; padding: 3px 9px; }
+.m-note { font-size: 12px; margin-top: 10px; color: inherit; opacity: .78; }
+
+.m-lanes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; min-height: 236px; }
+.m-lane { background: #262220; border-radius: 10px; padding: 9px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.m-lane > p { display: flex; justify-content: space-between; font-weight: 600; font-size: 12px; color: #ddd8cf; }
+.m-lane > p span { color: #bdb8b0; }
+.m-ticket { background: #f5f2ec; color: #161210; border-radius: 8px; padding: 9px; display: flex; flex-direction: column; gap: 2px; min-width: 0; border-top: 4px solid #a49c90; }
+.m-ticket > div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0 6px; font-size: 12px; }
+.m-ticket strong { font-size: 15px; }
+.m-ticket span { font-size: 12px; color: #4a453f; overflow-wrap: anywhere; }
+.m-ticket.is-fresh { border-top-color: #e85436; }
+
+.m-track, .m-seven { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 5px; }
+.m-track { grid-template-columns: repeat(5, 1fr); }
+.m-track li { font-size: 11px; padding-top: 8px; border-top: 4px solid #47403b; color: #c7c1b8; }
+.m-track .is-done { border-color: #f5f2ec; color: #f5f2ec; }
+.m-track .is-now { border-color: #ff7a5c; color: #ff947a; font-weight: 700; }
+.m-rows { display: flex; flex-direction: column; gap: 6px; }
+.m-rows > div { background: #262220; border-radius: 9px; padding: 11px 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.m-rows span, .m-people span { display: flex; flex-direction: column; min-width: 0; }
+.m-rows b, .m-people b { font-size: 14px; }
+.m-rows small, .m-people small { color: #bdb8b0; font-size: 12px; }
+.m-window em, .m-phone em { font-style: normal; font-size: 12px; font-weight: 600; text-align: right; }
+.m-rows em { border-radius: 99px; padding: 4px 10px; background: #3a3430; }
+.m-rows .is-now { background: #ff7a5c; color: #161210; }
+.m-rows .is-ok { background: #f5f2ec; color: #161210; }
+
+.m-phone { max-width: 310px; margin-inline: auto; border-radius: 30px; padding: 20px 16px; }
+.m-phone + .m-note { text-align: center; }
+.m-people { display: flex; flex-direction: column; gap: 7px; }
+.m-people > div { display: grid; grid-template-columns: 12px 1fr auto; gap: 11px; align-items: center; background: #262220; border-radius: 12px; padding: 11px 12px; }
+.m-people i { width: 11px; height: 11px; border-radius: 50%; background: #9f9a92; }
+.m-people .is-ok i { background: #6fc58a; }
+.m-people .is-help { outline: 2px solid #ff7a5c; }
+.m-people .is-help i { background: #ff7a5c; }
+.m-people .is-help em { color: #ff947a; }
+.m-safe { margin-top: 12px; background: #6fc58a; color: #0c1a11; font-weight: 700; font-size: 18px; border-radius: 14px; text-align: center; padding: 15px; }
+.m-chips { display: grid; grid-template-columns: repeat(3, auto); gap: 6px; margin-top: 9px; }
+.m-chips span { background: #262220; border-radius: 10px; text-align: center; padding: 10px 6px; font-size: 12px; }
+
+.m-seven { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.m-seven li { font-size: 11px; color: #bdb8b0; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.m-seven i { font-style: normal; width: 25px; height: 25px; display: grid; place-items: center; border-radius: 50%; border: 1px solid #6b655e; font-size: 12px; }
+.m-seven .is-done { color: #f5f2ec; }
+.m-seven .is-done i { background: #f5f2ec; color: #161210; border-color: #f5f2ec; }
+.m-seven .is-now { color: #ff947a; font-weight: 700; }
+.m-seven .is-now i { background: #ff7a5c; color: #161210; border-color: #ff7a5c; }
+.m-split { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.m-next, .m-feed { background: #262220; border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 6px; }
+.m-next { background: #f5f2ec; color: #161210; justify-content: center; }
+.m-next b { font-size: 17px; line-height: 1.2; letter-spacing: -.02em; }
+.m-next small, .m-next span { color: #5a5650; font-size: 12px; }
+.m-feed span { display: flex; justify-content: space-between; gap: 8px; padding: 6px 0; border-bottom: 1px solid rgba(245, 242, 236, .12); }
+.m-feed span:last-child { border: 0; }
+.m-feed b { font-weight: 500; }
+.m-feed small { color: #bdb8b0; font-size: 12px; white-space: nowrap; }
+
+/* A step list needs room for its words: below this it shows numbers and names the current step. */
+@container (max-width: 430px) {
+  .m-window { padding: 11px; }
+  .m-seven li { font-size: 0; }
+  .m-seven .is-now { font-size: 11px; white-space: nowrap; }
+  .m-split { grid-template-columns: 1fr; }
+  .m-lanes { gap: 6px; }
+  .m-lane { padding: 6px; }
+  .m-ticket { padding: 7px; }
+  .m-rows > div { align-items: flex-start; flex-direction: column; gap: 7px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .m-ticket.is-fresh { animation: m-arrive .7s 1s cubic-bezier(.2, .8, .2, 1) backwards; }
+  @keyframes m-arrive { from { opacity: 0; translate: 0 -22px; } }
+}

@@ -1,137 +1,91 @@
 import Image from "next/image";
-import { faq, form, process, promises, services, socials, systems } from "@/data/site";
-import { additionalWork, portfolio, serviceVisuals, systemCases } from "@/data/portfolio";
+import Link from "next/link";
+import { company, cta } from "@/data/company";
+import { form, services, socials } from "@/data/site";
+import { portfolio } from "@/data/portfolio";
+import { homeProof, proof } from "@/data/proof";
+import { software } from "@/data/software";
+import { Arrow, SitePage } from "../Frame";
+import SystemMock from "../mocks/SystemMock";
+import WorkCard from "../WorkCard";
 import ProjectBrief from "./ProjectBrief";
-import ProjectMedia from "./ProjectMedia";
 import Showreel from "./Showreel";
-import "./premium.css";
 
-
-function Arrow({ diagonal = false }: { diagonal?: boolean }) {
-  return <span aria-hidden="true">{diagonal ? "↗" : "→"}</span>;
-}
-
-function Brand() {
-  return <a href="#top" className="p-brand" aria-label="888 Marketing, home"><span className="p-logo">888<span>.</span></span><span className="p-brandname">MARKETING<br />DESIGN STUDIO</span></a>;
-}
+/**
+ * The home page answers five questions and links to the rest: what 888 does,
+ * what software it owns, where the proof is, what it sells, how to start.
+ * Old links (#systems, #work, #services, #process, #security, #faq) still land.
+ */
+const before = [
+  { id: "process", title: "How we work", body: "One written price before any work. Your domain and website are yours.", href: "/how-we-work", label: "Price, ownership and support" },
+  { id: "security", title: "Security", body: "People see only what their role needs. Card numbers go to the payment company, not to us.", href: "/security", label: "What we do, and don’t claim" },
+  { id: "faq", title: "Questions", body: "What a project costs, how long it takes, and what happens if something breaks.", href: "/faq", label: "Read the answers" },
+];
 
 export default function PremiumHome() {
+  const proofWork = homeProof.map((key) => portfolio.find((project) => project.key === key)!);
   return (
-    <div className="premium" id="top">
-      <a className="p-skip" href="#main">Skip to content</a>
-      <header className="p-header">
-        <div className="p-wrap p-header-inner">
-          <Brand />
-          <nav className="p-nav" aria-label="Main navigation">
-            <a href="#work">Work</a><a href="#systems">Systems</a><a href="#services">Services</a><a href="#process">Process</a>
-          </nav>
-          <a className="p-pill p-header-cta" href="#proposal">Start a project <Arrow diagonal /></a>
+    <SitePage>
+      <section className="p-hero" aria-labelledby="hero-title">
+        <div className="p-wrap p-hero-inner">
+          <div className="p-hero-copy">
+            <p className="p-kicker"><span className="p-dot" /> Software company and marketing agency</p>
+            <h1 id="hero-title">We build what your business <em>runs on.</em></h1>
+            <p className="p-hero-text">The website your customers see, and the software your people use after they click. One team makes both.</p>
+            <div className="p-actions"><Link className="p-pill p-primary" href={cta.href}>{cta.label} <Arrow diagonal /></Link><Link className="p-textlink" href="/software">See our software <Arrow /></Link></div>
+            <p className="p-hero-note">Based in {company.city}. Working with businesses anywhere.</p>
+          </div>
+          <div className="p-hero-art s-home-art">
+            <div className="p-art-orbit" aria-hidden="true" />
+            <Link className="s-home-screen" href="/software/angeles-os" aria-label="See Angeles OS, our restaurant system"><SystemMock id="kitchen" /></Link>
+            <a className="p-hero-phone" href="#project-carnitas" aria-label="Explore the Carnitas El Rincón mobile experience">
+              <Image src="/showcase/carnitas-phone.jpg" alt="Carnitas El Rincón mobile ordering website" width={540} height={1168} preload sizes="(max-width: 780px) 26vw, 16vw" />
+            </a>
+            <div className="p-art-caption"><Showreel /></div>
+          </div>
         </div>
-        <nav className="p-mobile-nav" aria-label="Mobile navigation"><a href="#work">Work</a><a href="#systems">Systems</a><a href="#services">Services</a><a href="#process">Process</a></nav>
-      </header>
-      <main id="main">
-        <section className="p-hero" aria-labelledby="hero-title">
-          <div className="p-wrap p-hero-inner">
-            <div className="p-hero-copy">
-              <p className="p-kicker"><span className="p-dot" /> Independent creative &amp; technology studio</p>
-              <h1 id="hero-title">Brand. Digital.<br /><em>Engineering.</em></h1>
-              <p className="p-hero-text">Distinctive digital experiences and custom software engineered around the way your business operates.</p>
-              <div className="p-actions"><a className="p-pill p-primary" href="#proposal">Get a free proposal <Arrow diagonal /></a><a className="p-textlink" href="#work">Explore our work <Arrow /></a></div>
-              <p className="p-hero-note">Independent studio · Bay Area, California</p>
-            </div>
-            <div className="p-hero-art">
-              <div className="p-art-orbit" aria-hidden="true" />
-              <a className="p-hero-screen" href="#project-carnitas" aria-label="Explore the Carnitas El Rincón project">
-                <div className="p-window-bar"><span /><span /><span /><small>carnitaselrincon.com</small></div>
-                <div className="p-screen-image"><Image src="/showcase/carnitas-desktop.jpg" alt="Carnitas El Rincón restaurant commerce website" width={1280} height={800} preload sizes="(max-width: 780px) 86vw, 55vw" /></div>
-              </a>
-              <a className="p-hero-phone" href="#project-carnitas" aria-label="Explore the Carnitas El Rincón mobile experience">
-                <Image src="/showcase/carnitas-phone.jpg" alt="Carnitas El Rincón mobile ordering website" width={540} height={1168} preload sizes="(max-width: 780px) 26vw, 16vw" />
-              </a>
-              <div className="p-art-caption"><Showreel /></div>
-            </div>
-          </div>
-          <div className="p-wrap p-hero-foot"><span>Strategy / Design / Technology</span><a href="#work">Scroll to explore <span aria-hidden="true">↓</span></a></div>
-        </section>
-        <section className="p-client-strip" aria-label="Selected clients"><div className="p-wrap"><p>Selected clients</p><div>{portfolio.slice(0, 6).map(piece => <a href={piece.url} key={piece.key} target="_blank" rel="noreferrer">{piece.name}</a>)}</div></div></section>
+      </section>
+      <section className="p-client-strip" aria-label="Selected clients"><div className="p-wrap"><p>Selected clients</p><div>{portfolio.slice(0, 6).map((piece) => <a href={piece.url} key={piece.key} target="_blank" rel="noreferrer">{piece.name}</a>)}</div></div></section>
 
-        <section className="p-section p-work" id="work">
-          <div className="p-wrap">
-            <div className="p-section-heading"><div><p className="p-kicker">Selected work</p><h2>Work with<br />a point of view.</h2></div><p>Every project has its own point of view. Play the website films or experience the full sites live.</p></div>
-            <div className="p-project-grid">
-              {portfolio.map((piece) => (
-                <article className="p-project" key={piece.key} id={`project-${piece.key}`}>
-                  <ProjectMedia project={piece} />
-                  <div className="p-project-meta"><div><h3>{piece.name}</h3><p>{piece.kind}</p></div><a href={piece.url} target="_blank" rel="noreferrer" aria-label={`Visit ${piece.name} website`}>Visit site <Arrow diagonal /></a></div>
-                </article>
-              ))}
-            </div>
-            <aside className="p-more-work" aria-label="Additional work"><h3>More client work.</h3><div>{additionalWork.map(({ name, url }) => <a key={url} href={url} target="_blank" rel="noreferrer">{name} <Arrow diagonal /></a>)}</div></aside>
-          </div>
-        </section>
+      <section className="p-section p-systems s-tight" id="systems" aria-labelledby="systems-title">
+        <div className="p-wrap">
+          <div className="p-section-heading"><div><p className="p-kicker"><span className="p-dot" /> Our software</p><h2 id="systems-title">Yes, we make<br /><em>the software too.</em></h2></div><p>Four systems we designed, built and look after.</p></div>
+          <ul className="s-index">
+            {software.map((system) => (
+              <li key={system.slug}><Link href={`/software/${system.slug}`}><span className="s-index-field">{system.field}</span><b>{system.name}</b><span className="s-index-line">{system.line}</span><span className="s-status"><i aria-hidden="true" />{system.status}</span><Arrow /></Link></li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
-        <section className="p-section p-systems" id="systems">
-          <div className="p-wrap">
-            <div className="p-section-heading"><div><p className="p-kicker"><span className="p-dot" /> Business technology</p><h2>Software that runs<br /><em>the business.</em></h2></div><p>Purpose-built platforms that connect customer experience, operations and the people doing the work.</p></div>
-            <div className="p-case-grid" aria-label="Featured systems built by 888 Marketing">
-              {systemCases.map((project) => <article className="p-case" key={project.name}>
-                <p className="p-case-industry">{project.industry}</p>
-                <h3>{project.name}</h3>
-                <p className="p-case-description">{project.description}</p>
-                <ol className="p-case-workflow" aria-label={`${project.name} workflow`}>{project.workflow.map((step) => <li key={step}>{step}</li>)}</ol>
-                <a className="p-case-link" aria-label={`${project.link}: ${project.name}`} href={project.url} {...(project.url.startsWith("https://") ? { target: "_blank", rel: "noreferrer" } : {})}>{project.link} <Arrow diagonal={project.url.startsWith("https://")} /></a>
-              </article>)}
-            </div>
-            <h3 className="p-capability-title">What we engineer</h3>
-            <div className="p-systems-grid">
-              {systems.items.map((item) => <article key={item.title}><div><h3>{item.title}</h3><p>{item.body}</p></div><span className="p-system-arrow" aria-hidden="true">↗</span></article>)}
-            </div>
-            <a href="#proposal" className="p-pill p-primary">Discuss your system <Arrow diagonal /></a>
-          </div>
-        </section>
+      <section className="p-section p-work s-tight" id="work" aria-labelledby="work-title">
+        <div className="p-wrap">
+          <div className="p-section-heading"><div><p className="p-kicker">Client work</p><h2 id="work-title">{proof.title[0]}<br />{proof.title[1]}</h2></div><p>{proof.text}</p></div>
+          <div className="p-project-grid">{proofWork.map((project) => <WorkCard key={project.key} project={project} />)}</div>
+          <div className="s-proof-foot"><p className="s-proof-note">{proof.promise} {proof.checked}</p><Link className="p-textlink s-more" href="/work">See all client work <Arrow /></Link></div>
+        </div>
+      </section>
 
-        <section className="p-section p-services" id="services">
-          <div className="p-wrap">
-            <div className="p-section-heading"><div><p className="p-kicker">What we do</p><h2>One creative partner.<br />More possibilities.</h2></div><p>Design, visibility, and content working together—not disconnected services.</p></div>
-            <div className="p-service-grid">
-              {services.items.map(service => {
-                const visual = serviceVisuals[service.id];
-                return <article className="p-service" key={service.id}>
-                  <a className={`p-service-image p-service-${visual.mode}`} href={visual.url} target="_blank" rel="noreferrer" aria-label={visual.caption}>
-                    <Image src={visual.image} alt={visual.alt} fill sizes="(max-width: 630px) 90vw, 45vw" />
-                    <span className="p-service-media-link" aria-hidden="true">↗</span>
-                  </a>
-                  <p className="p-visual-caption">{visual.caption}</p>
-                  <div className="p-service-copy"><p className="p-kicker">{service.kicker}</p><h3>{service.title}</h3><p>{service.body}</p><ul>{service.points.map(point => <li key={point}>{point}</li>)}</ul></div>
-                </article>;
-              })}
-            </div>
-          </div>
-        </section>
+      <section className="p-section p-services s-tight" id="services" aria-labelledby="services-title">
+        <div className="p-wrap s-services">
+          <div><p className="p-kicker">Services</p><h2 id="services-title">What we can<br />do for you.</h2><Link className="p-textlink s-more" href="/services">Everything included <Arrow /></Link></div>
+          <ul>{services.items.map((service) => <li key={service.id}><Link href={`/services#${service.id}`}><b>{service.kicker}</b><span>{service.title}</span><Arrow /></Link></li>)}</ul>
+        </div>
+      </section>
 
-        <section className="p-section p-process" id="process">
-          <div className="p-wrap">
-            <div className="p-section-heading"><div><p className="p-kicker">How we work</p><h2>Clarity at every step.</h2></div><p>One proposal. One team. A site, brand, or system that belongs to you.</p></div>
-            <div className="p-process-grid">{process.steps.map(step => <article key={step.n}><span>{step.n}</span><h3>{step.title}</h3><p>{step.body}</p></article>)}</div>
-            <div className="p-promises">{promises.items.map(promise => <article key={promise.title}><span aria-hidden="true">✓</span><div><h3>{promise.title}</h3><p>{promise.body}</p></div></article>)}</div>
-          </div>
-        </section>
+      <section className="p-section s-tight" aria-labelledby="before-title">
+        <div className="p-wrap">
+          <h2 id="before-title" className="s-h2">Before you call.</h2>
+          <div className="s-trio">{before.map((item) => <article key={item.id} id={item.id}><h3>{item.title}</h3><p>{item.body}</p><Link className="p-textlink" href={item.href}>{item.label} <Arrow /></Link></article>)}</div>
+        </div>
+      </section>
 
-        <section className="p-section p-faq" id="faq">
-          <div className="p-wrap p-faq-grid">
-            <div><p className="p-kicker">Good to know</p><h2>Before we<br />get started.</h2><a className="p-textlink" href="#proposal">Ask about your project <Arrow /></a></div>
-            <div>{faq.items.filter(item => item.q !== "Who made the pictures on this page?").map(item => <details key={item.q}><summary>{item.q}<span aria-hidden="true">+</span></summary><p>{item.a}</p></details>)}</div>
-          </div>
-        </section>
-
-        <section className="p-section p-contact" id="proposal"><span id="contact" className="p-contact-anchor" />
-          <div className="p-wrap p-contact-grid">
-            <div className="p-contact-copy"><p className="p-kicker"><span className="p-dot" /> Your next project</p><h2>Let’s build<br /><em>what’s next.</em></h2><p>{form.text}</p><div className="p-contact-social">{socials.map(social => <a key={social.label} href={social.href} target="_blank" rel="noreferrer">{social.label} <Arrow diagonal /></a>)}</div></div>
-            <ProjectBrief />
-          </div>
-        </section>
-      </main>
-      <footer className="p-footer"><div className="p-wrap"><Brand /><p>© {new Date().getFullYear()} 888 Marketing · Bay Area, California</p><div><a href="#top">Back to top ↑</a><a href="/faq">FAQ</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="https://www.youtube.com/@88eightmarketing" target="_blank" rel="noreferrer">YouTube</a><a href="https://www.threads.com/@88eightmarketing" target="_blank" rel="noreferrer">Threads</a></div></div></footer>
-    </div>
+      <section className="p-section p-contact" id="proposal" aria-labelledby="contact-title"><span id="contact" className="p-contact-anchor" />
+        <div className="p-wrap p-contact-grid">
+          <div className="p-contact-copy"><p className="p-kicker"><span className="p-dot" /> Your next project</p><h2 id="contact-title">Let’s build<br /><em>what’s next.</em></h2><p>{form.text}</p><p className="s-direct"><a href={company.phoneHref}>{company.phone}</a><a href={`mailto:${company.email}`}>{company.email}</a></p><div className="p-contact-social">{socials.map((social) => <a key={social.label} href={social.href} target="_blank" rel="noreferrer">{social.label} <Arrow diagonal /></a>)}</div></div>
+          <ProjectBrief />
+        </div>
+      </section>
+    </SitePage>
   );
 }

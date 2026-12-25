@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Names that must not appear on the site (see software.test.ts)
+private-words.txt

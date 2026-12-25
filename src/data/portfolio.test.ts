@@ -2,7 +2,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { portfolio, systemCases, additionalWork, serviceVisuals } from "./portfolio.ts";
+import { portfolio, additionalWork, serviceVisuals } from "./portfolio.ts";
+import { alsoBuilt, software } from "./software.ts";
 
 test("owner's nine projects lead the portfolio in the exact specified order", () => {
   assert.deepEqual(portfolio.slice(0, 9).map(project => project.key), [
@@ -26,11 +27,11 @@ test("portfolio entries are unique, use HTTPS and have checked-in image assets",
 });
 
 test("featured systems are represented without linking to private dashboards", () => {
-  assert.deepEqual(systemCases.map(project => project.name), [
-    "DELFINA Property Solutions", "DelfinaOS", "AngelesOS", "FortisOne West",
+  assert.deepEqual([...software, ...alsoBuilt].map(project => project.name), [
+    "Angeles OS", "DelfinaOS", "FamilySignal", "Studio 8", "FortisOne West", "DELFINA Property Solutions",
   ]);
-  assert.equal(systemCases[0].url, "https://delfinasolutions.com");
-  assert.ok(systemCases.slice(1).every(project => project.url === "#proposal"));
+  assert.equal(alsoBuilt.find(p => p.name === "FortisOne West")?.link.href, "/#proposal");
+  assert.equal(alsoBuilt.find(p => p.name === "DELFINA Property Solutions")?.link.href, "https://delfinasolutions.com");
 });
 
 test("real website films and service visuals are available; retired branding never appears", () => {
